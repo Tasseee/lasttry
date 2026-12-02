@@ -1,201 +1,611 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10172b"><title>MatheQuest – Legenden der Runen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091522">
+<meta name="description" content="MatheQuest – ein Mathe-RPG mit den Pflichtaufgaben des hessischen Mathematik-Wettbewerbs 2025/26, Aufgabengruppe A.">
+<title>MatheQuest – Runenprüfung</title>
 <style>
-:root{--bg:#0b1020;--panel:#151e33;--panel2:#1d2942;--line:#34435f;--text:#f7f4ed;--muted:#a9b5c9;--gold:#ffd36e;--mint:#72e3bd;--violet:#b39cff;--red:#ff8290;--shadow:0 18px 55px #0006}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#3b2865 0,transparent 34rem),radial-gradient(ellipse at 100% 18%,#10434a 0,transparent 30rem),linear-gradient(155deg,#090f1d,#111a2e 60%,#0b1020)}
-button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #c1a8ff;outline-offset:3px}.shell{width:min(1120px,100%);margin:auto;padding:16px 14px 45px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 15px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.05em}.logo{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#a18aff,#5a48c8);font-size:1.55rem;box-shadow:0 8px 26px #8164e955}.brand small{display:block;color:#9eabc4;font-size:.64rem;letter-spacing:.17em;margin-top:3px}.save{border:1px solid #3c876e;background:#12382f;color:#a6f1d6;border-radius:999px;padding:8px 11px;font-size:.67rem;font-weight:900}
-.screen{display:none}.screen.active{display:block;animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.hero{padding:clamp(20px,5vw,43px);border:1px solid #4d5277;border-radius:28px;background:linear-gradient(125deg,#28264ded,#152f41ed);box-shadow:var(--shadow);overflow:hidden;position:relative}.hero:after{content:"✧";position:absolute;right:4%;top:-8%;font-size:clamp(8rem,22vw,15rem);color:#e5c46e12;pointer-events:none;animation:spin 22s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.kicker{color:var(--gold);font-size:.7rem;letter-spacing:.15em;font-weight:1000;text-transform:uppercase}.hero h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:.96;letter-spacing:-.06em;margin:15px 0}.hero h1 span{color:var(--gold)}.lead{max-width:690px;color:#c5cee0;line-height:1.65}
-.creator{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:25px}.panel{border:1px solid #465473;background:#101a2dce;border-radius:18px;padding:17px}.label{color:#93a3bf;font-size:.67rem;letter-spacing:.15em;font-weight:950;margin-bottom:12px}.field{display:block;font-size:.84rem;font-weight:850;margin:0 0 8px}.textinput,.answerinput{width:100%;border:1px solid #50607d;background:#0d1628;color:var(--text);border-radius:12px;padding:12px 13px;outline:none}.textinput:focus,.answerinput:focus{border-color:var(--violet);box-shadow:0 0 0 3px #a88bff22}.classes{display:grid;gap:8px}.classbtn{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px;border-radius:13px;border:1px solid #3e4c68;background:#17233a;color:var(--text);transition:.18s}.classbtn:hover{transform:translateX(4px);border-color:#9481f4}.classbtn.sel{border:2px solid var(--gold);background:#292c44}.classbtn .emoji{font-size:1.7rem;background:#293551;border-radius:11px;padding:7px}.classbtn b{display:block;font-size:.88rem}.classbtn small{display:block;color:var(--muted);font-size:.72rem;line-height:1.35;margin-top:3px}
-.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:1000;transition:transform .16s,filter .16s,box-shadow .16s}.btn:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 9px 24px #0004}.btn:disabled{opacity:.42;cursor:not-allowed}.gold{background:linear-gradient(120deg,#ffe18b,#dca83e);color:#30240c}.purple{background:linear-gradient(120deg,#c1aeff,#8469ef);color:#1d1735}.quiet{background:#26334d;border:1px solid #465574;color:#e3e9f4}.fine{font-size:.71rem;color:var(--muted);line-height:1.5}.startrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
-.dash{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px;margin-bottom:11px}.stat{border:1px solid var(--line);border-radius:14px;background:#131d31;padding:10px 12px;min-width:0}.stat small{display:block;color:#9eabc2;font-size:.61rem;letter-spacing:.12em;font-weight:950}.stat strong{display:block;font-size:1.02rem;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:.65rem;color:var(--muted);margin-top:3px}.xpbar{height:6px;background:#34415a;border-radius:99px;overflow:hidden;margin-top:7px}.xpfill{height:100%;background:linear-gradient(90deg,#8975ff,#7ce2bc);width:0;transition:width .4s}.hearts{letter-spacing:1px;color:#ff8790}
-.nav{display:flex;gap:7px;overflow:auto;padding:2px 1px 9px;margin:5px 0}.nav button{flex:1;min-width:max-content;border:1px solid #3c4b67;background:#152039;color:#b9c6db;border-radius:11px;padding:9px 12px;font-size:.74rem;font-weight:950;transition:.18s}.nav button:hover{border-color:#a28bff;color:white;transform:translateY(-2px)}.nav button.active{background:#332d55;border-color:#a28bff;color:#ffe08b}.page{display:none}.page.active{display:block;animation:in .25s ease}
-.stitle{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:12px 0 9px}.stitle h2{font-size:1rem;margin:0}.stitle span{font-size:.65rem;color:var(--muted)}
-.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}.node{border:1px solid #3d4c68;background:#152039;border-radius:10px;padding:7px 2px;text-align:center;min-height:59px;transition:.2s}.node:hover{transform:translateY(-4px) scale(1.04);border-color:#b29cff}.node .ico{font-size:1.1rem}.node b{display:block;font-size:.55rem;margin-top:3px}.node small{font-size:.52rem;color:#95a3ba}.node.done{border-color:#408d75;background:#153329}.node.now{border-color:var(--gold);box-shadow:0 0 0 2px #f3c96925;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px #f3c96912}}
-.arena{border:1px solid #45516c;border-radius:21px;background:linear-gradient(150deg,#192640,#111a2d);padding:clamp(12px,3vw,22px);box-shadow:var(--shadow);margin-top:13px;position:relative;overflow:hidden}.arena.hit{animation:shake .34s ease}.arena.win{animation:glow .7s ease}@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}}@keyframes glow{45%{box-shadow:0 0 45px #f7d56a66;border-color:#ffe28d}}
-.arenahead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.stage{border-radius:99px;padding:7px 10px;background:#2c2947;color:#d2c8ff;font-size:.65rem;font-weight:1000;letter-spacing:.08em}
-.enemy{display:grid;grid-template-columns:155px 1fr;align-items:center;gap:14px;margin:12px 0;padding:13px;border-radius:17px;background:radial-gradient(ellipse at 22% 30%,#65519b55,transparent 45%),#0d1729;border:1px solid #344360}.monster{font-size:clamp(3.8rem,10vw,5.5rem);text-align:center;filter:drop-shadow(0 10px 12px #0009);animation:bob 3s ease-in-out infinite}.monster:hover{animation:taunt .55s ease}.monster.damage{animation:damage .38s ease}.monster.dead{animation:vanish .7s ease forwards}@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes taunt{25%{transform:rotate(-12deg) scale(1.1)}65%{transform:rotate(12deg) scale(1.1)}}@keyframes damage{20%,60%{transform:translateX(-9px) scale(1.12);filter:brightness(2)}40%,80%{transform:translateX(9px) scale(.95)}}@keyframes vanish{40%{transform:scale(1.3) rotate(12deg);filter:brightness(2)}100%{transform:scale(.05);opacity:0}}
-.ename{font-size:clamp(1.2rem,4vw,1.8rem);font-weight:1000}.edesc{font-size:.78rem;color:#b8c5d9;line-height:1.45;margin:3px 0 10px}.hptop{display:flex;justify-content:space-between;font-size:.64rem;font-weight:950;margin-bottom:5px}.hpbar{height:9px;background:#462632;border-radius:99px;overflow:hidden}.hpfill{height:100%;background:linear-gradient(90deg,#ff6475,#f6ae66);transition:width .4s}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.chip{background:#26344f;border:1px solid #455776;padding:6px 9px;border-radius:10px;font-size:.69rem;color:#d9e4f6;font-weight:850}
-.challenge{margin-top:10px;border:1px solid #4a5876;background:#1a2740;border-radius:16px;padding:15px}.chhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ctype{font-size:.64rem;letter-spacing:.13em;color:var(--mint);font-weight:1000}.counter{font-size:.65rem;color:var(--muted)}.problem{font-size:clamp(1rem,3vw,1.2rem);font-weight:850;line-height:1.55;margin:12px 0 15px}.answerrow{display:flex;gap:8px}.answerinput{flex:1;min-width:0}.feedback{margin-top:9px;padding:10px 12px;border-radius:11px;background:#111b2e;color:#b9c6db;line-height:1.5;font-size:.81rem}.good{background:#16372f;color:#a6f1d4}.bad{background:#42252f;color:#ffb6bd}.solution{margin-top:9px;border:1px solid #78673e;background:#2e2a20;color:#f8e6ae;border-radius:12px;padding:11px;line-height:1.5;font-size:.81rem}
-.tool{border:1px solid #394966;background:#121d31;border-radius:14px;padding:12px;margin-top:10px}.tool h3{margin:0 0 8px;font-size:.74rem}.items{display:flex;gap:7px;flex-wrap:wrap}.item{border:1px solid #52617d;background:#23314c;color:#f1eddf;border-radius:9px;padding:8px;font-size:.69rem;font-weight:850;transition:.16s}.item:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold)}.item:disabled{opacity:.35;cursor:not-allowed}.qty{color:var(--gold)}.note{font-size:.67rem;color:var(--muted);line-height:1.4;margin:7px 0 0}
-.gridcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.card{border:1px solid #3e4d69;background:#17233a;border-radius:15px;padding:12px;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#a58fff;box-shadow:0 12px 24px #0004}.bigicon{font-size:1.9rem}.card h3{font-size:.81rem;margin:6px 0 4px}.card p{font-size:.68rem;color:#acbad0;line-height:1.45;margin:0 0 8px}.rarity{font-size:.58rem;font-weight:1000;letter-spacing:.1em;text-transform:uppercase}.common{color:#d5dbe6}.rare{color:#70bdff}.epic{color:#c39bff}.legendary{color:#ffd36e}.card .btn{font-size:.65rem;padding:8px}
-.profile{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}.portrait{border:1px solid #51547a;background:radial-gradient(circle at 50% 25%,#6656a6aa,transparent 60%),#151e34;border-radius:17px;padding:16px;text-align:center}.portrait .avatar{font-size:4.7rem;animation:bob 3s infinite}.portrait h2{margin:5px 0}.portrait p{margin:0;color:var(--muted);font-size:.72rem}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.slot{border:1px dashed #576782;background:#121d30;border-radius:11px;padding:8px 3px;min-height:83px}.slot span{font-size:1.35rem;display:block}.slot b{display:block;font-size:.59rem;margin-top:3px}.slot small{font-size:.56rem;color:var(--muted)}
-.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.statcell{background:#111b2e;border:1px solid #364662;border-radius:11px;padding:9px}.statcell small{display:block;font-size:.6rem;color:var(--muted)}.statcell b{font-size:.95rem}
-.skillpoints{border:1px solid #77673f;background:#302b20;color:#ffe3a3;border-radius:10px;padding:6px 9px;font-size:.7rem;font-weight:950}.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.shopitem{border:1px solid #465675;background:#202d47;border-radius:11px;padding:9px;text-align:left;color:#f0f3f8;transition:.16s}.shopitem:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold)}.shopitem b{display:block;font-size:.7rem}.shopitem small{display:block;color:var(--muted);font-size:.62rem;line-height:1.4;margin-top:3px}.shopitem em{display:block;font-style:normal;color:var(--gold);font-size:.65rem;font-weight:950;margin-top:6px}
-.notice{border:1px solid #6c5a8e;background:#2b2544;border-radius:13px;padding:11px;line-height:1.5;font-size:.77rem;margin-top:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.log{font-size:.67rem;color:#8f9db5;margin-top:9px;min-height:15px}
-.endcard{text-align:center;border:1px solid #6a5a91;background:linear-gradient(145deg,#252347,#162f3b);border-radius:23px;padding:clamp(22px,6vw,43px);box-shadow:var(--shadow)}.endicon{font-size:4rem;animation:bob 2s infinite}.endcard h2{font-size:clamp(1.7rem,5vw,2.4rem)}.endcard p{color:#c2cde0;line-height:1.6}.endstats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.endstats span{background:#17243a;border:1px solid #4b5c77;padding:9px 11px;border-radius:11px;font-weight:900;font-size:.78rem}
-.toast{position:fixed;left:50%;bottom:18px;z-index:100;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#1a2c39;border:1px solid #6b977e;color:#c5f8df;border-radius:12px;padding:10px 14px;font-weight:900;font-size:.78rem;box-shadow:var(--shadow);transition:.24s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.tutorial{position:fixed;inset:0;z-index:90;pointer-events:none}.spot{position:fixed;border:3px solid var(--gold);border-radius:13px;box-shadow:0 0 0 9999px #060b19c9,0 0 26px #ffd36e99;transition:all .25s;pointer-events:none}.arrow{position:fixed;font-size:2.7rem;color:var(--gold);text-shadow:0 3px 13px #000;animation:arrowBounce .65s infinite alternate;pointer-events:none}.bubble{position:fixed;left:50%;bottom:17px;transform:translateX(-50%);width:min(500px,calc(100% - 24px));background:#182640;border:2px solid var(--gold);border-radius:17px;padding:14px;box-shadow:0 15px 45px #000b;pointer-events:auto}.bubble small{color:var(--gold);font-size:.64rem;font-weight:950;letter-spacing:.12em}.bubble h3{margin:5px 0;font-size:1rem}.bubble p{margin:0;color:#d3dced;font-size:.79rem;line-height:1.45}.bubblefoot{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.bubblefoot button{font-size:.71rem;padding:8px 11px}@keyframes arrowBounce{to{transform:translateY(8px) rotate(8deg)}}
-.float{position:absolute;z-index:20;pointer-events:none;font-weight:1000;color:#9ff4d2;text-shadow:0 2px 9px #000;animation:floatup .9s forwards}@keyframes floatup{to{opacity:0;transform:translateY(-55px) scale(1.2)}}.particle{position:absolute;pointer-events:none;width:7px;height:7px;border-radius:2px;animation:burst .8s forwards}@keyframes burst{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(240deg) scale(.1)}}
+:root{
+ --bg:#081321;--bg2:#0d1b2c;--panel:#112238;--panel2:#172b43;--line:#2b425b;
+ --text:#edf4f6;--muted:#9bb0c2;--gold:#f2c56b;--gold2:#d99c3e;
+ --mint:#68dfbd;--blue:#8ebdff;--violet:#baa5ff;--red:#ff8992;
+ --shadow:0 24px 70px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% -8%,#263d5a 0,transparent 35rem),radial-gradient(ellipse at 100% 12%,#1b4a48 0,transparent 30rem),linear-gradient(145deg,#07111e,#0b1928 55%,#0a1422)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:#a9d8ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.shell{width:min(1280px,100%);margin:0 auto;padding:18px 22px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f3d48b,#b9833e);color:#1b2633;font-size:1.55rem;box-shadow:0 9px 24px #dcae5940}
+.brand-name{font-weight:1000;letter-spacing:.13em;font-size:.88rem}
+.brand-sub{color:#9aadc1;font-size:.61rem;letter-spacing:.21em;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.save-pill,.source-pill{border:1px solid #33536a;background:#10273a;color:#a8e8d5;border-radius:999px;padding:8px 12px;font-size:.68rem;font-weight:850}
+.btn{border:1px solid transparent;border-radius:12px;padding:11px 15px;font-weight:900;color:#14202b;background:var(--gold);transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 10px 24px #0004}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.secondary{background:#1b3047;border-color:#38536c;color:#e4eef4}
+.btn.ghost{background:transparent;border-color:#3a5369;color:#b9c9d6}
+.btn.mint{background:linear-gradient(120deg,#91f0d4,#4bbd9e);color:#08251f}
+.btn.small{padding:8px 11px;font-size:.72rem}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .28s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero-layout{display:grid;grid-template-columns:1.28fr .82fr;gap:17px;align-items:stretch}
+.hero-copy,.setup-card,.panel,.quest-card,.end-card{border:1px solid var(--line);background:linear-gradient(145deg,#13263bde,#0e1e31f2);border-radius:24px;box-shadow:var(--shadow)}
+.hero-copy{position:relative;overflow:hidden;padding:clamp(24px,5vw,54px);min-height:490px;display:flex;flex-direction:column;justify-content:center}
+.hero-copy:after{content:"✧";position:absolute;right:2%;top:-12%;font-size:clamp(10rem,25vw,19rem);color:#f3d18b0c;pointer-events:none;animation:orbit 30s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.kicker{color:var(--gold);font-size:.68rem;font-weight:1000;letter-spacing:.19em;text-transform:uppercase}
+.hero-copy h1{font-size:clamp(2.6rem,6.8vw,5.6rem);letter-spacing:-.07em;line-height:.96;margin:17px 0}
+.hero-copy h1 span{color:var(--gold)}
+.hero-lead{max-width:660px;color:#bfd0de;line-height:1.7;font-size:1rem}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.hero-chip{background:#1c334b;border:1px solid #35516b;color:#d9e6ef;border-radius:999px;padding:8px 11px;font-size:.7rem;font-weight:850}
+.hero-copy .mini-note{margin-top:24px;color:#8da5b9;font-size:.72rem;line-height:1.55;max-width:620px}
+.setup-card{padding:23px;display:flex;flex-direction:column;gap:17px}
+.setup-card h2{margin:0;font-size:1.15rem}
+.setup-step{display:flex;align-items:center;gap:10px;color:#9eb3c5;font-size:.68rem;font-weight:950;letter-spacing:.13em;text-transform:uppercase}
+.step-number{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#283c51;color:var(--gold);font-size:.75rem}
+.field-label{display:block;font-size:.8rem;font-weight:850;margin:0 0 8px}
+.text-input,.answer-input{width:100%;border:1px solid #3a566f;background:#091929;color:var(--text);border-radius:12px;padding:13px 14px;outline:none}
+.text-input:focus,.answer-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2c56b22}
+.helper{font-size:.69rem;color:var(--muted);line-height:1.5;margin:7px 0 0}
+.class-list{display:grid;gap:8px}
+.class-choice{display:flex;align-items:center;gap:11px;width:100%;padding:11px;text-align:left;background:#13283d;border:1px solid #314b63;border-radius:14px;color:var(--text);transition:.16s}
+.class-choice:hover{border-color:#b6a0fa;transform:translateX(3px)}
+.class-choice.selected{border-color:var(--gold);background:#26364a;box-shadow:inset 0 0 0 1px #f2c56b50}
+.class-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#263d53;font-size:1.45rem;flex:none}
+.class-choice b{display:block;font-size:.8rem}
+.class-choice small{display:block;color:#a7bac9;font-size:.67rem;line-height:1.4;margin-top:3px}
+.setup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.setup-actions .btn{flex:1}
+.notice{border:1px solid #556044;background:#262d26;color:#d6e5bb;border-radius:12px;padding:11px 12px;font-size:.7rem;line-height:1.5}
+.hud{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.hud-box{border:1px solid var(--line);border-radius:15px;background:#102238;padding:12px 14px;min-width:0}
+.hud-label{font-size:.61rem;color:#91a9bc;font-weight:950;letter-spacing:.13em;text-transform:uppercase}
+.hud-value{font-size:1.04rem;font-weight:1000;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-sub{font-size:.65rem;color:#91a9bc;margin-top:4px}
+.xp-track,.progress-track{height:7px;border-radius:99px;background:#2c4056;overflow:hidden;margin-top:8px}
+.xp-fill{height:100%;width:0;background:linear-gradient(90deg,#a991ff,#63e1bc);transition:width .35s}
+.progress-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid var(--line);background:#0e2033;border-radius:16px;padding:12px 15px;margin-bottom:13px}
+.progress-left{min-width:0;flex:1}
+.progress-title{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.72rem;font-weight:900}
+.progress-title span:last-child{color:var(--muted);font-weight:750}
+.progress-track{margin-top:9px;height:8px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#eac36c,#77e3c2);border-radius:99px;transition:width .35s}
+.progress-seal{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#2d3b4b;color:var(--gold);font-size:1.4rem;flex:none}
+.game-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.82fr);gap:13px;align-items:start}
+.quest-card{padding:clamp(16px,2.4vw,25px);min-width:0}
+.quest-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.region-tag,.task-tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #35516a;background:#172e45;border-radius:999px;padding:7px 10px;color:#c5d5e0;font-size:.65rem;font-weight:900}
+.region-tag{color:#f1d28d;border-color:#6b5b3e;background:#2e2a20}
+.task-tag{color:#a9c7e4}
+.enemy-scene{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:15px;margin:15px 0;padding:16px;border:1px solid #29445c;border-radius:17px;background:radial-gradient(circle at 18% 45%,#425a7255,transparent 40%),#0a1a2a}
+.enemy-avatar{width:104px;height:104px;display:grid;place-items:center;border-radius:25px;background:linear-gradient(145deg,#263a52,#14263a);font-size:3.85rem;filter:drop-shadow(0 10px 9px #0005);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(2deg)}}
+.enemy-avatar.hit{animation:hit .35s ease}
+@keyframes hit{25%{transform:translateX(-8px) scale(1.1);filter:brightness(1.8)}70%{transform:translateX(7px)}}
+.enemy-eyebrow{font-size:.62rem;color:var(--mint);letter-spacing:.16em;font-weight:1000;text-transform:uppercase}
+.enemy-name{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:1000;letter-spacing:-.04em;margin:4px 0}
+.enemy-desc{font-size:.75rem;color:#aabed0;line-height:1.5;margin:0;max-width:600px}
+.enemy-health{margin-top:11px;display:flex;align-items:center;gap:9px;color:#8ea7bb;font-size:.62rem;font-weight:900}
+.health-track{width:min(170px,55%);height:7px;border-radius:99px;background:#4b2c39;overflow:hidden}
+.health-fill{height:100%;width:100%;background:linear-gradient(90deg,#f27e80,#f2bd6d);transition:width .3s}
+.problem-panel{border:1px solid #3a526a;background:linear-gradient(145deg,#172e45,#12263b);border-radius:17px;padding:clamp(15px,2.4vw,22px)}
+.problem-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.problem-code{font-size:.65rem;color:var(--gold);font-weight:1000;letter-spacing:.12em}
+.problem-points{font-size:.65rem;color:#a7bac9;font-weight:800}
+.problem-title{font-size:1.1rem;font-weight:1000;margin:13px 0 8px;letter-spacing:-.025em}
+.problem-text{color:#dbe6ed;line-height:1.65;font-size:.89rem}
+.visual-box{margin:13px 0 5px;padding:12px;border:1px solid #35516a;border-radius:13px;background:#0d1e30;overflow:auto}
+.data-table{border-collapse:collapse;min-width:260px;margin:auto;font-size:.8rem;text-align:center}
+.data-table th,.data-table td{border:1px solid #587088;padding:8px 13px}
+.data-table th{color:#f1d28d;background:#24394e}
+.visual-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.visual-pill{padding:9px 12px;border:1px solid #3e5a71;background:#1a3047;border-radius:11px;color:#ecf3f6;font-weight:900;font-size:.8rem}
+.visual-arrow{color:var(--gold);font-weight:1000}
+.name-tiles{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.name-tile{padding:9px 12px;border-radius:10px;background:#1d334b;border:1px solid #3d5974;font-weight:1000;letter-spacing:.11em}
+.cube-net{display:grid;grid-template-columns:repeat(4,35px);grid-template-rows:repeat(3,35px);gap:3px;justify-content:center}
+.cube-face{display:grid;place-items:center;background:#223d55;border:1px solid #638099;border-radius:7px;color:#ffdfa0;font-weight:1000}
+.ratio-display{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.ratio-watch{width:72px;height:92px;border:4px solid #71879a;border-radius:19px;display:grid;place-items:center;position:relative;background:#142b40}
+.ratio-watch:before,.ratio-watch:after{content:"";position:absolute;left:20px;right:20px;height:12px;border:2px solid #71879a;border-radius:5px}
+.ratio-watch:before{top:-16px}.ratio-watch:after{bottom:-16px}
+.watch-face{width:34px;height:34px;border:2px solid #d5e3eb;border-radius:50%;position:relative}
+.watch-face:before{content:"";position:absolute;left:15px;top:6px;width:2px;height:12px;background:#f2c56b;transform-origin:bottom;transform:rotate(45deg)}
+.squares{width:min(280px,100%);margin:0 auto;display:grid;place-items:center}
+.squares svg{width:100%;height:auto;max-height:190px}
+.answer-area{margin-top:15px}
+.answer-label{display:block;font-size:.72rem;font-weight:900;margin-bottom:7px}
+.answer-row{display:flex;gap:8px}
+.answer-input{flex:1;min-width:0}
+.answer-row .btn{white-space:nowrap}
+.answer-help{color:#91a8ba;font-size:.66rem;line-height:1.5;margin-top:7px}
+.feedback{display:none;margin-top:12px;border:1px solid #385169;background:#0e2033;border-radius:13px;padding:12px 13px;line-height:1.5;font-size:.78rem}
+.feedback.show{display:block}
+.feedback.good{border-color:#347960;background:#102d2b;color:#b5f2dc}
+.feedback.bad{border-color:#81505b;background:#311f2b;color:#ffc1c5}
+.solution{display:none;margin-top:10px;padding:12px 13px;border:1px solid #6c5a37;border-radius:12px;background:#2b281f;color:#f4dfaa;font-size:.77rem;line-height:1.6}
+.solution.show{display:block}
+.quest-actions{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.quest-actions-left{display:flex;gap:8px;flex-wrap:wrap}
+.side-stack{display:grid;gap:12px}
+.panel{padding:16px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.panel-title h3{margin:0;font-size:.84rem}
+.panel-title span{font-size:.62rem;color:var(--muted);font-weight:850}
+.region-list{display:grid;gap:9px}
+.region-item{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;padding:9px;border:1px solid #2d465f;background:#0f2236;border-radius:12px}
+.region-item.current{border-color:#a88c50;background:#292a24}
+.region-icon{width:34px;height:34px;display:grid;place-items:center;background:#1b334a;border-radius:10px;font-size:1.2rem}
+.region-name{font-size:.73rem;font-weight:950}
+.region-sub{color:#91a8ba;font-size:.62rem;margin-top:3px}
+.region-count{font-size:.65rem;color:var(--gold);font-weight:950}
+.artifact-info{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.artifact-info strong{display:block;font-size:.78rem}
+.artifact-info small{display:block;color:#91a8ba;font-size:.65rem;margin-top:3px}
+.hint-count{color:var(--gold);font-weight:1000;font-size:.95rem;white-space:nowrap}
+.hint-button{width:100%;margin-top:11px;background:#253349;border:1px solid #6d6248;color:#f4d791}
+.hint-text{display:none;margin-top:10px;border-left:3px solid var(--gold);padding:8px 10px;background:#28271f;border-radius:0 9px 9px 0;color:#eadbb8;font-size:.73rem;line-height:1.55}
+.hint-text.show{display:block}
+.source-panel{border-color:#3a5b67;background:linear-gradient(145deg,#112c38,#102333)}
+.source-panel p{font-size:.69rem;color:#b0c2cd;line-height:1.55;margin:0 0 10px}
+.source-links{display:grid;gap:7px}
+.source-links a{font-size:.69rem;font-weight:900}
+.source-note{margin-top:10px;padding-top:10px;border-top:1px solid #355260;color:#8fa9b8;font-size:.63rem;line-height:1.5}
+.record-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #273f56;font-size:.69rem}
+.record-row:last-child{border-bottom:0}
+.record-row span{color:#9cb1c1}
+.end-card{text-align:center;padding:clamp(28px,6vw,58px);max-width:800px;margin:25px auto}
+.end-trophy{font-size:4.5rem;animation:float 2.5s ease-in-out infinite}
+.end-card h1{font-size:clamp(2rem,6vw,3.8rem);margin:10px 0}
+.end-card p{color:#b4c6d3;line-height:1.65}
+.end-stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:22px 0}
+.end-stat{background:#1a3046;border:1px solid #38556c;border-radius:11px;padding:10px 13px;font-weight:900;font-size:.75rem}
+.tutorial{position:fixed;inset:0;z-index:1000;pointer-events:none}
+.tutorial.hidden{display:none}
+.tutorial-spot{position:fixed;display:none;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 9999px #020914d9,0 0 25px #f2c56b99;pointer-events:none;transition:all .22s}
+.tutorial-arrow{position:fixed;display:none;font-size:2.55rem;line-height:1;color:var(--gold);text-shadow:0 3px 14px #000;animation:arrowMove .6s ease-in-out infinite alternate}
+@keyframes arrowMove{to{transform:translateY(8px)}}
+.tutorial-bubble{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(570px,calc(100% - 24px));padding:16px 18px;background:#152a40;border:2px solid var(--gold);border-radius:18px;box-shadow:0 16px 60px #000b;pointer-events:auto}
+.tutorial-bubble small{color:var(--gold);font-size:.63rem;letter-spacing:.14em;font-weight:1000}
+.tutorial-bubble h3{font-size:1.03rem;margin:6px 0}
+.tutorial-bubble p{margin:0;color:#d2e0e9;font-size:.78rem;line-height:1.5}
+.tutorial-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.tutorial-practice{display:none;align-items:center;gap:7px;margin-top:11px}
+.tutorial-practice.show{display:flex}
+.tutorial-practice input{width:105px;background:#091929;color:#fff;border:1px solid #587088;border-radius:9px;padding:8px}
+.tutorial-result{font-size:.68rem;color:var(--mint);margin-top:6px;min-height:16px}
+.toast{position:fixed;left:50%;bottom:20px;z-index:1200;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#15352e;border:1px solid #4f9b7f;color:#c3f5e1;border-radius:12px;padding:10px 14px;font-size:.75rem;font-weight:900;box-shadow:var(--shadow);transition:.22s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .hidden{display:none!important}
-@media(max-width:760px){.creator{grid-template-columns:1fr}.dash{grid-template-columns:1.2fr 1fr 1fr}.dash .stat:last-child{grid-column:span 3}.map{grid-template-columns:repeat(6,minmax(0,1fr))}.gridcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:550px){.shell{padding:11px 8px 28px}.dash{grid-template-columns:1fr 1fr}.dash .stat:last-child{grid-column:auto}.enemy{grid-template-columns:82px 1fr;gap:8px;padding:9px}.monster{font-size:3.5rem}.answerrow{flex-direction:column}.answerrow .btn{width:100%}.profile{grid-template-columns:1fr}.shopgrid{grid-template-columns:1fr 1fr}.startrow{align-items:flex-start;flex-direction:column}.startrow .btn{width:100%}.map{grid-template-columns:repeat(4,minmax(0,1fr))}.gridcards{gap:7px}.card{padding:9px}.bubble{bottom:8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:900px){.hero-layout{grid-template-columns:1fr}.hero-copy{min-height:360px}.setup-card{display:grid;grid-template-columns:1fr 1fr}.setup-card h2,.setup-actions,.notice{grid-column:1/-1}.game-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.source-panel{grid-column:1/-1}}
+@media(max-width:620px){.shell{padding:12px 10px 32px}.topbar{align-items:flex-start}.brand-mark{width:39px;height:39px}.brand-name{font-size:.75rem}.brand-sub{font-size:.54rem}.top-actions{gap:5px}.save-pill{font-size:.58rem;padding:7px 9px}.top-actions .btn{padding:8px 10px;font-size:.65rem}.setup-card{display:flex}.hud{grid-template-columns:1fr 1fr}.hud-box:first-child{grid-column:1/-1}.progress-panel{align-items:flex-start}.progress-seal{display:none}.enemy-scene{grid-template-columns:78px 1fr;gap:10px;padding:10px}.enemy-avatar{width:70px;height:70px;font-size:2.8rem;border-radius:18px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.side-stack{grid-template-columns:1fr}.source-panel{grid-column:auto}.quest-actions{align-items:stretch}.quest-actions .btn{flex:1}.quest-actions-left{width:100%}.quest-actions-left .btn{flex:1}.tutorial-practice{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><div class="logo">⚔️</div><div>MATHEQUEST<small>LEGENDEN DER RUNEN</small></div></div><div class="save" id="saveLabel">● BEREIT</div></header>
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">ᚱ</div><div><div class="brand-name">MATHEQUEST</div><div class="brand-sub">DIE RUNENPRÜFUNG</div></div></div>
+ <div class="top-actions"><span class="save-pill" id="saveStatus">● BEREIT</span><button class="btn secondary small hidden" id="tutorialButton">? Tutorial</button></div>
+</header>
+
 <section class="screen active" id="createScreen">
- <div class="hero"><div class="kicker">✧ Ein neues Kapitel beginnt</div><h1>Werde zur<br><span>Mathe-Legende.</span></h1>
- <p class="lead">Erkunde vier magische Gebiete, sammle Ausrüstung, trainiere dein Haustier und knacke die Rätsel der Bossmonster. Dein Verstand ist deine stärkste Waffe!</p>
- <div class="creator">
-  <div class="panel"><div class="label">01 / DEIN HELD</div><label class="field" for="heroName">Wie heißt dein Charakter?</label><input class="textinput" id="heroName" maxlength="16" value="Luna"><p class="fine">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert.</p></div>
-  <div class="panel"><div class="label">02 / WÄHLE DEINE KLASSE</div><div class="classes">
-   <button class="classbtn sel" data-class="mage"><span class="emoji">🧙</span><span><b>Runenmagier</b><small>Startet mit zusätzlichen Hinweisen.</small></span></button>
-   <button class="classbtn" data-class="goblin"><span class="emoji">👺</span><span><b>Goblin-Tüftler</b><small>+5 XP für jede richtige Antwort.</small></span></button>
-   <button class="classbtn" data-class="knight"><span class="emoji">🛡️</span><span><b>Kristallritter</b><small>Startet mit zwei zusätzlichen Herzen.</small></span></button>
-  </div></div>
- </div>
- <div class="startrow"><span class="fine">✏️ Papier und Stift sind erlaubt. Teamwork auch!</span><button class="btn gold" id="startBtn">ABENTEUER STARTEN →</button></div>
- <div class="actions"><button class="btn quiet hidden" id="continueBtn">↪ GESPEICHERTES ABENTEUER FORTSETZEN</button><button class="btn quiet hidden" id="deleteSaveBtn">Spielstand löschen</button></div>
- </div>
-</section>
-<section class="screen" id="gameScreen">
- <div class="dash">
-  <div class="stat"><small>DEIN HELD</small><strong id="heroStatus">Luna · Lv. 1</strong><div class="xpbar"><div class="xpfill" id="xpFill"></div></div><div class="sub" id="xpText">0 XP bis Level 2</div></div>
-  <div class="stat"><small>LEBEN</small><strong class="hearts" id="hearts">❤️❤️❤️❤️</strong><div class="sub" id="healthText">4 / 4 Herzen</div></div>
-  <div class="stat"><small>ERFAHRUNG</small><strong id="totalXp">0 ✨</strong><div class="sub">Gesamt-XP</div></div>
-  <div class="stat"><small>RUNENSPLITTER</small><strong id="coins">0 💎</strong><div class="sub">Für den Shop</div></div>
- </div>
- <nav class="nav"><button class="active" data-page="adventure">🗺️ Abenteuer</button><button data-page="hero">🧙 Held & Gear</button><button data-page="bag">🎒 Rucksack & Pet</button><button data-page="skills">✨ Skills</button><button data-page="shop">🏪 Shop</button></nav>
- <section class="page active" id="page-adventure">
-  <div class="stitle"><h2>🗺️ Die vier Regionen</h2><span id="regionLabel">REGION 1 / 4</span></div><div class="map" id="map"></div>
-  <div class="arena" id="arena"><div class="arenahead"><span class="stage" id="stage">🌲 WALD DER ZAHLEN</span><span class="fine" id="enemyCount">GEGNER 1 / 12</span></div>
-   <div class="enemy"><div class="monster" id="monster">🟢</div><div><div class="ename" id="enemyName">Zahlen-Schleim</div><div class="edesc" id="enemyDesc">Ein glibberiges Wesen bewacht den Pfad.</div><div class="hptop"><span>MONSTER-ENERGIE</span><span id="hpText">1 / 1</span></div><div class="hpbar"><div class="hpfill" id="hpFill"></div></div></div></div>
-   <div class="chips"><span class="chip" id="classChip">🧙 Runenmagier</span><span class="chip">⚔️ Kraft <b id="power">1</b></span><span class="chip">⭐ Level <b id="levelChip">1</b></span><span class="chip">🐾 <b id="petChip">Kein Pet</b></span></div>
-   <div class="challenge"><div class="chhead"><span class="ctype" id="topic">ZAHLENLOGIK</span><span class="counter" id="taskCount">RÄTSEL 1 / 1</span></div><div class="problem" id="question"></div>
-    <form id="answerForm"><div class="answerrow"><input class="answerinput" id="answer" inputmode="decimal" autocomplete="off" placeholder="Deine Antwort …"><button class="btn gold" type="submit">ZAUBER AUSLÖSEN ✨</button></div></form>
-    <div class="feedback" id="feedback" aria-live="polite">Löse das Rätsel, um anzugreifen!</div>
-    <div class="tool"><h3>✨ RUNEN-ARTEFAKTE</h3><div class="items" id="artifactBar"></div><p class="note">🪶 Hinweis · 🔮 Lösungsweg · 💚 Heilung. Manche Haustiere und Skills schenken Gratis-Hinweise.</p></div>
-    <div class="solution hidden" id="solution"></div>
-   </div><div class="log" id="log"></div>
+ <div class="hero-layout">
+  <div class="hero-copy">
+   <div class="kicker">✦ Mathewettbewerb · Hessen · Aufgabengruppe A</div>
+   <h1>Schärfe deinen<br><span>Verstand.</span></h1>
+   <p class="hero-lead">Ein Abenteuer durch Zahlen, Muster und Geometrie. Stelle dich 17 Runenprüfungen, besiege die Wächter und sammle Erfahrung – mit Aufgaben, die auf dem offiziellen Gymnasialbereich des hessischen Mathematik-Wettbewerbs 2025/26 beruhen.</p>
+   <div class="hero-chips"><span class="hero-chip">⚔️ 17 Teilaufgaben</span><span class="hero-chip">📜 P1 bis P8</span><span class="hero-chip">🏛️ Gymnasium · Gruppe A</span></div>
+   <p class="mini-note">Die Aufgaben sind sinngemäß und in eigenen Worten wiedergegeben. Zahlen, mathematische Anforderungen und Zielergebnisse wurden mit den offiziellen Aufgaben und Lösungshinweisen abgeglichen. Der Taschenrechner ist nicht nötig – Papier und Stift reichen.</p>
   </div>
- </section>
- <section class="page" id="page-hero"><div class="stitle"><h2>🧙 Heldenprofil</h2><span>DEIN CHARAKTER</span></div><div class="profile">
-  <div class="portrait"><div class="avatar" id="heroIcon">🧙</div><h2 id="profileName">Luna</h2><p id="profileClass">Runenmagier · Level 1</p><div class="slots" id="slots"></div></div>
-  <div class="panel"><div class="label">HELDENWERTE</div><div class="statgrid" id="heroStats"></div><div class="notice" id="perk"></div></div>
- </div><div class="stitle"><h2>⚔️ Ausrüstung anlegen</h2><span>ITEM AUSWÄHLEN</span></div><div class="gridcards" id="gearList"></div></section>
- <section class="page" id="page-bag"><div class="stitle"><h2>🎒 Dein Rucksack</h2><span id="bagCount"></span></div><div class="gridcards" id="bagList"></div><div class="stitle"><h2>🐾 Haustier-Begleiter</h2><span>BEGLEITER-BONI</span></div><div class="gridcards" id="petList"></div><div class="notice" id="petNote">Besiege den ersten Boss, um ein Haustier zu finden.</div></section>
- <section class="page" id="page-skills"><div class="stitle"><h2>✨ Fähigkeitenbaum</h2><span class="skillpoints" id="skillPoints">0 SKILLPUNKTE</span></div><p class="fine">Bei jedem Levelaufstieg erhältst du einen Skillpunkt. Wähle deine Lieblingsfähigkeiten!</p><div class="gridcards" id="skillsList"></div></section>
- <section class="page" id="page-shop"><div class="stitle"><h2>🏪 Goblins Ausrüstungsladen</h2><span id="shopCoins"></span></div><div class="shopgrid" id="shopList"></div><div class="notice">💡 Gekaufte Gegenstände findest du im Rucksack und kannst sie dort anlegen.</div></section>
- <div class="actions"><button class="btn quiet" id="saveBtn">💾 Jetzt speichern</button><button class="btn quiet" id="restartBtn">↻ Abenteuer neu starten</button></div>
+  <div class="setup-card">
+   <h2>Dein Abenteuer beginnt</h2>
+   <div>
+    <div class="setup-step"><span class="step-number">01</span> Wähle deinen Namen</div>
+    <label class="field-label" for="heroName">Wie soll dein Held heißen?</label>
+    <input class="text-input" id="heroName" maxlength="18" value="Runenmeister" autocomplete="off">
+    <p class="helper">Dein Fortschritt wird automatisch in diesem Browser gespeichert.</p>
+   </div>
+   <div>
+    <div class="setup-step"><span class="step-number">02</span> Wähle deine Klasse</div>
+    <div class="class-list">
+     <button class="class-choice selected" data-class="mage"><span class="class-icon">🧙</span><span><b>Runenmagier</b><small>Beginnt mit 5 Hinweisfedern.</small></span></button>
+     <button class="class-choice" data-class="goblin"><span class="class-icon">👺</span><span><b>Goblin-Tüftler</b><small>Erhält 5 zusätzliche XP pro richtiger Antwort.</small></span></button>
+     <button class="class-choice" data-class="knight"><span class="class-icon">🛡️</span><span><b>Kristallritter</b><small>Beginnt mit 6 Herzen statt 4.</small></span></button>
+    </div>
+   </div>
+   <div class="notice">📚 Aufgabenstand: 1. Runde 2025/26 · Aufgabengruppe A (Gymnasialbereich). Im offiziellen Archiv ist für den aktuellen Jahrgang noch kein neuer Aufgabensatz eingetragen.</div>
+   <div class="setup-actions"><button class="btn" id="startButton">ABENTEUER STARTEN →</button><button class="btn secondary hidden" id="continueButton">SPIELSTAND FORTSETZEN</button></div>
+  </div>
+ </div>
 </section>
-<section class="screen" id="endScreen"><div class="endcard"><div class="endicon">🏆</div><div class="kicker">✧ ABENTEUER ABGESCHLOSSEN</div><h2>Die Runen sind gerettet!</h2><p id="endText"></p><div class="endstats" id="endStats"></div><p>Wettbewerbs-Tipp: Schreibe Zwischenschritte auf, prüfe Ergebnisse und suche nach Mustern.</p><button class="btn gold" id="endContinue">ZURÜCK ZUM HELDEN</button></div></section>
+
+<section class="screen" id="gameScreen">
+ <div class="hud" id="hud">
+  <div class="hud-box"><div class="hud-label">Dein Held</div><div class="hud-value" id="heroStatus">Runenmeister · Lv. 1</div><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div><div class="hud-sub" id="xpText">0 / 100 XP</div></div>
+  <div class="hud-box"><div class="hud-label">Lebenspunkte</div><div class="hud-value" id="hearts">❤️❤️❤️❤️</div><div class="hud-sub" id="healthText">4 von 4 Herzen</div></div>
+  <div class="hud-box"><div class="hud-label">Erfahrung</div><div class="hud-value" id="totalXp">0 ✨</div><div class="hud-sub">Gesammelte XP</div></div>
+  <div class="hud-box"><div class="hud-label">Runensplitter</div><div class="hud-value" id="gems">0 💎</div><div class="hud-sub">Belohnung für richtige Antworten</div></div>
+ </div>
+ <div class="progress-panel" id="progressTrack">
+  <div class="progress-left"><div class="progress-title"><span>DEIN WEG ZUM RUNENMEISTER</span><span id="progressText">0 / 17 Prüfungen</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div><div class="progress-seal">✦</div>
+ </div>
+ <main class="game-grid">
+  <section class="quest-card" id="questCard">
+   <div class="quest-head"><span class="region-tag" id="regionTag">🌲 Wald der Zahlen</span><span class="task-tag" id="taskTag">PRÜFUNG 01 / 17</span></div>
+   <div class="enemy-scene">
+    <div class="enemy-avatar" id="enemyAvatar">🟢</div>
+    <div><div class="enemy-eyebrow" id="enemyRole">ERSTER WÄCHTER</div><div class="enemy-name" id="enemyName">Zahlen-Schleim</div><p class="enemy-desc" id="enemyDesc">Er bewacht den Pfad zur ersten Rune.</p><div class="enemy-health"><span>RUNEN-SIEGEL</span><span class="health-track"><span class="health-fill" id="enemyHealth"></span></span><b id="enemyHealthText">1 / 1</b></div></div>
+   </div>
+   <div class="problem-panel">
+    <div class="problem-meta"><span class="problem-code" id="problemCode">P1 a · ZAHLEN UND TERME</span><span class="problem-points" id="problemPoints">+20 XP</span></div>
+    <h2 class="problem-title" id="questionTitle">Die fehlende Zahl</h2>
+    <div class="problem-text" id="questionText"></div>
+    <div class="visual-box hidden" id="questionVisual"></div>
+    <form class="answer-area" id="answerForm">
+     <label class="answer-label" id="answerLabel" for="answerInput">Deine Antwort</label>
+     <div class="answer-row"><input class="answer-input" id="answerInput" autocomplete="off" inputmode="text" placeholder="Ergebnis eingeben …"><button class="btn" type="submit" id="submitButton">ANTWORT PRÜFEN ✨</button></div>
+     <div class="answer-help" id="answerHelp">Gib dein Ergebnis ein. Du kannst es jederzeit erneut versuchen.</div>
+    </form>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="solution" id="solution"></div>
+    <div class="quest-actions">
+     <div class="quest-actions-left"><button class="btn secondary small" id="hintButton">🪶 Hinweis zeigen</button><button class="btn ghost small" id="resetButton">Eingabe leeren</button></div>
+     <button class="btn mint hidden" id="nextButton">NÄCHSTE RUNE →</button>
+    </div>
+    <div class="hint-text" id="hintText"></div>
+   </div>
+  </section>
+
+  <aside class="side-stack">
+   <section class="panel" id="mapCard">
+    <div class="panel-title"><h3>🗺️ Runenpfad</h3><span>4 REGIONEN</span></div>
+    <div class="region-list" id="regionList"></div>
+   </section>
+   <section class="panel" id="artifactCard">
+    <div class="panel-title"><h3>🎒 Deine Artefakte</h3><span>HILFSMITTEL</span></div>
+    <div class="artifact-info"><div><strong>🪶 Eulenfedern</strong><small>Ein Hinweis pro Feder.</small></div><span class="hint-count" id="hintCount">5 übrig</span></div>
+    <div class="helper">Hinweise helfen dir beim Denken, verraten aber nicht direkt die Lösung.</div>
+   </section>
+   <section class="panel" id="recordCard">
+    <div class="panel-title"><h3>🏆 Deine Bilanz</h3><span>AKTUELL</span></div>
+    <div class="record-row"><b>Gelöste Prüfungen</b><strong id="solvedCount">0</strong></div>
+    <div class="record-row"><b>Richtige Antworten</b><strong id="correctCount">0</strong></div>
+    <div class="record-row"><b>Hinweise verwendet</b><strong id="usedHints">0</strong></div>
+   </section>
+   <section class="panel source-panel" id="sourceCard">
+    <div class="panel-title"><h3>📜 Aufgabenquelle</h3><span>GEPRÜFT</span></div>
+    <p><b>Mathematik-Wettbewerb des Landes Hessen 2025/26</b><br>1. Runde · Aufgabengruppe A · Pflichtaufgaben P1–P8</p>
+    <div class="source-links"><a href="https://mathematik-wettbewerb.de/pages/aufgloes/mw2025_2026_1r.pdf" target="_blank" rel="noopener">↗ Offizielles Aufgabenblatt (PDF)</a><a href="https://mathematik-wettbewerb.de/pages/aufgloes/mw2025_2026_1r_loes_ohne_pkte.pdf" target="_blank" rel="noopener">↗ Offizielle Lösungshinweise (PDF)</a><a href="https://mathematik-wettbewerb.de/pages/aufgloes.xml" target="_blank" rel="noopener">↗ Aufgabenarchiv</a></div>
+    <div class="source-note">Die Texte sind in eigenen Worten zusammengefasst, nicht als wortgetreue Kopien. Die Antworten wurden mit der offiziellen Lösungsübersicht abgeglichen.</div>
+   </section>
+  </aside>
+ </main>
+</section>
+
+<section class="screen" id="endScreen">
+ <div class="end-card">
+  <div class="end-trophy">🏆</div><div class="kicker">DIE RUNEN SIND ERWACHT</div>
+  <h1>Prüfung bestanden!</h1>
+  <p id="endText">Du hast alle Aufgaben gemeistert.</p>
+  <div class="end-stats" id="endStats"></div>
+  <p>Du hast die Pflichtaufgaben P1 bis P8 der Aufgabengruppe A trainiert. Vergleiche deine Lösungswege auch mit den offiziellen Hinweisen – eine gute Begründung zählt im Wettbewerb genauso wie das Ergebnis.</p>
+  <div class="setup-actions" style="justify-content:center"><button class="btn" id="restartButton">NOCH EINMAL SPIELEN</button><button class="btn secondary" id="homeButton">ZUR STARTSEITE</button></div>
+ </div>
 </section>
 </div>
-<div class="tutorial hidden" id="tutorial"><div class="spot" id="spot"></div><div class="arrow" id="arrow">⬇</div><div class="bubble"><small id="tStep">TUTORIAL 1 / 6</small><h3 id="tTitle"></h3><p id="tText"></p><div class="bubblefoot"><button class="btn quiet" id="tSkip">Überspringen</button><button class="btn gold" id="tNext">Weiter →</button></div></div></div>
+
+<div class="tutorial hidden" id="tutorial">
+ <div class="tutorial-spot" id="tutorialSpot"></div><div class="tutorial-arrow" id="tutorialArrow">⬇</div>
+ <div class="tutorial-bubble">
+  <small id="tutorialStep">TUTORIAL 1 / 6</small><h3 id="tutorialTitle">Willkommen!</h3><p id="tutorialText"></p>
+  <div class="tutorial-practice" id="tutorialPractice"><input id="tutorialPracticeInput" inputmode="numeric" placeholder="Ergebnis"><button class="btn mint small" id="tutorialPracticeCheck">TESTEN</button></div><div class="tutorial-result" id="tutorialResult"></div>
+  <div class="tutorial-bottom"><button class="btn ghost small" id="tutorialSkip">Überspringen</button><button class="btn small" id="tutorialNext">Weiter →</button></div>
+ </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const $=id=>document.getElementById(id), KEY="mathequest_web_rpg_v2";
-const CLASSES={mage:{name:"Runenmagier",icon:"🧙",hp:5,xp:0,perk:"Du startest mit zwei zusätzlichen Eulenfedern."},goblin:{name:"Goblin-Tüftler",icon:"👺",hp:5,xp:5,perk:"+5 XP für jede richtige Antwort."},knight:{name:"Kristallritter",icon:"🛡️",hp:7,xp:0,perk:"Du startest mit zwei zusätzlichen Herzen."}};
-const REGIONS=[
-{name:"Wald der Zahlen",icon:"🌲",foes:[
-{name:"Zahlen-Schleim",icon:"🟢",desc:"Ein glibberiges Wesen versteckt eine Zahlenfolge.",tasks:[{topic:"ZAHLENLOGIK",q:"Drei aufeinanderfolgende ungerade Zahlen ergeben zusammen 87. Wie lautet die mittlere Zahl?",a:"29",hint:"Nenne die Zahlen x−2, x und x+2. Ihre Summe ist 87.",solution:"(x−2)+x+(x+2)=87. Also 3x=87 und x=29."}]},
-{name:"Brücken-Troll",icon:"🧌",desc:"Der Troll lässt nur durch, wer clever kombinieren kann.",tasks:[{topic:"KOMBINATIONEN",q:"Ein Code besteht aus drei verschiedenen Ziffern aus 1, 2, 3 und 4. Der Code muss gerade sein. Wie viele Codes gibt es?",a:"12",hint:"Die letzte Ziffer muss 2 oder 4 sein. Danach ordnest du zwei der übrigen drei Ziffern an.",solution:"Für die letzte Stelle gibt es 2 Möglichkeiten, für die erste 3 und für die zweite 2: 2·3·2=12."}]},
-{name:"Wurzel-Wächter",icon:"🐉",boss:true,desc:"BOSS · Zwei Runen schützen das Tor!",tasks:[{topic:"GEOMETRIE · BOSS",q:"Ein Rechteck hat den Umfang 34 cm. Die Länge ist 3 cm größer als die Breite. Wie groß ist seine Fläche in cm²?",a:"70",hint:"Bei Umfang 34 gilt Länge+Breite=17. Setze Breite=x und Länge=x+3.",solution:"x+(x+3)=17, also x=7 und Länge=10. Fläche=7·10=70 cm²."},{topic:"ZAHLENFOLGE · BOSS",q:"Welche Zahl fehlt? 2, 6, 12, 20, 30, __",a:"42",hint:"Untersuche die Abstände zwischen den Zahlen.",solution:"Die Abstände sind 4, 6, 8, 10. Der nächste Abstand ist 12; 30+12=42."}]}
-]},
-{name:"Kristallhöhlen",icon:"💎",foes:[
-{name:"Prozent-Pilz",icon:"🍄",desc:"Dieser Pilz liebt clevere Prozentrechnung.",tasks:[{topic:"PROZENTRECHNUNG",q:"Ein Rucksack kostet 75 Goldstücke. Der Händler reduziert den Preis um 20 %. Wie viel kostet er jetzt?",a:"60",hint:"20 % von 75 sind ein Fünftel. Berechne zuerst den Rabatt.",solution:"75:5=15. Der Rabatt beträgt 15; 75−15=60."}]},
-{name:"Nebelgreif",icon:"🦅",desc:"Der Greif prüft dein Wissen über Dreiecke.",tasks:[{topic:"GEOMETRIE",q:"Ein rechtwinkliges Dreieck hat Katheten der Länge 6 cm und 8 cm. Wie lang ist die Hypotenuse?",a:"10",hint:"Nutze a²+b²=c².",solution:"6²+8²=36+64=100. Die Wurzel aus 100 ist 10 cm."}]},
-{name:"Kristallhexe",icon:"🧙‍♀️",boss:true,desc:"BOSS · Zwei Schutzschilde aus Logik und Gleichungen!",tasks:[{topic:"KOMBINATIONEN · BOSS",q:"Bei einem Turnier spielt jedes der 6 Teams genau einmal gegen jedes andere Team. Wie viele Spiele gibt es?",a:"15",hint:"Zähle 5+4+3+2+1 Begegnungen.",solution:"5+4+3+2+1=15 Spiele."},{topic:"GLEICHUNGEN · BOSS",q:"Löse die Gleichung: 3x+7=34. Welche Zahl ist x?",a:"9",hint:"Ziehe zuerst 7 ab. Teile danach durch 3.",solution:"3x+7=34 → 3x=27 → x=9."}]}
-]},
-{name:"Wüstenruinen",icon:"🏜️",foes:[
-{name:"Sand-Sphinx",icon:"🦁",desc:"Die Sphinx liebt Brüche und clevere Rechenwege.",tasks:[{topic:"BRUCHRECHNUNG",q:"Wie viel ist 5/8 von 72?",a:"45",hint:"Teile 72 zuerst durch 8. Multipliziere danach mit 5.",solution:"72:8=9 und 9·5=45."}]},
-{name:"Ziffern-Skorpion",icon:"🦂",desc:"Sein Panzer hat ein Rätsel aus Teilern.",tasks:[{topic:"TEILBARKEIT",q:"Wie viele positive Teiler hat die Zahl 24?",a:"8",hint:"Schreibe alle Zahlen auf, durch die 24 ohne Rest teilbar ist.",solution:"Die Teiler sind 1, 2, 3, 4, 6, 8, 12 und 24. Das sind 8."}]},
-{name:"Pharao der Folgen",icon:"👑",boss:true,desc:"BOSS · Zwei Zahlen-Siegel müssen geknackt werden!",tasks:[{topic:"QUADRATZAHLEN · BOSS",q:"Ein Quadrat hat die Fläche 196 cm². Wie lang ist eine Seite?",a:"14",hint:"Die Seitenlänge ist die Quadratwurzel aus der Fläche.",solution:"√196=14. Eine Seite ist 14 cm lang."},{topic:"PROZENTE · BOSS",q:"Ein Preis steigt von 50 € auf 60 €. Um wie viel Prozent ist er gestiegen?",a:"20",hint:"Die Erhöhung beträgt 10 €. Setze 10 ins Verhältnis zum ursprünglichen Preis 50.",solution:"10:50=0,2=20 %."}]}
-]},
-{name:"Drachenfestung",icon:"🏰",foes:[
-{name:"Runen-Geist",icon:"👻",desc:"Ein Geist will dich mit Gleichungen verwirren.",tasks:[{topic:"GLEICHUNGEN",q:"Löse: 4x−9=27. Welche Zahl ist x?",a:"9",hint:"Addiere 9 auf beiden Seiten. Teile dann durch 4.",solution:"4x=36, also x=9."}]},
-{name:"Spiegel-Doppelgänger",icon:"🪞",desc:"Er stellt eine Frage mit einem kleinen Zahlentrick.",tasks:[{topic:"ZAHLENRÄTSEL",q:"Eine zweistellige Zahl ist durch 3 und 5 teilbar. Ihre Quersumme ist 9. Wie lautet die größte solche Zahl?",a:"90",hint:"Durch 3 und 5 teilbar bedeutet: Vielfaches von 15.",solution:"Die zweistelligen Vielfachen von 15 mit Quersumme 9 sind 45 und 90. Die größte ist 90."}]},
-{name:"Null-Nox",icon:"🐲",boss:true,desc:"END-BOSS · Drei Rätsel-Siegel halten den Mathe-Kristall gefangen!",tasks:[{topic:"FLÄCHEN · END-BOSS",q:"Ein Quadrat hat einen Umfang von 52 cm. Wie groß ist seine Fläche?",a:"169",hint:"Teile den Umfang durch 4 und quadriere die Seitenlänge.",solution:"Seitenlänge=52:4=13. Fläche=13²=169 cm²."},{topic:"WAHRSCHEINLICHKEIT · END-BOSS",q:"In einer Kiste liegen 5 blaue und 3 rote Kugeln. Du ziehst zweimal ohne Zurücklegen. Wie groß ist die Wahrscheinlichkeit, zweimal Blau zu ziehen? (Antwort als Bruch)",a:"5/14",hint:"Die Wahrscheinlichkeiten sind 5/8 und danach 4/7.",solution:"5/8·4/7=20/56=5/14."},{topic:"GLEICHUNGEN · END-BOSS",q:"Löse: 5·(x−2)=35. Welche Zahl ist x?",a:"9",hint:"Teile beide Seiten zuerst durch 5. Addiere danach 2.",solution:"x−2=7, also x=9."}]}
-]}];
-const ITEMS=[
-{id:"starterWand",name:"Holz-Zauberstab",icon:"🪄",slot:"weapon",rarity:"common",power:1,desc:"+1 Zauberkraft",price:0},
-{id:"oak",name:"Eichenstab",icon:"🌿",slot:"weapon",rarity:"rare",power:2,desc:"+2 Zauberkraft",price:18},
-{id:"star",name:"Sternenstab",icon:"🌟",slot:"weapon",rarity:"epic",power:3,xp:5,desc:"+3 Kraft, +5 XP",price:32},
-{id:"dragon",name:"Drachenstab",icon:"🐉",slot:"weapon",rarity:"legendary",power:5,xp:10,desc:"+5 Kraft, +10 XP",price:60},
-{id:"coat",name:"Reisemantel",icon:"🧥",slot:"armor",rarity:"common",hp:1,desc:"+1 maximales Herz",price:0},
-{id:"leaf",name:"Blattrüstung",icon:"🍃",slot:"armor",rarity:"rare",hp:2,desc:"+2 maximale Herzen",price:20},
-{id:"crystal",name:"Kristallrüstung",icon:"💠",slot:"armor",rarity:"epic",hp:3,xp:5,desc:"+3 Herzen, +5 XP",price:36},
-{id:"dragonArmor",name:"Drachenpanzer",icon:"🐲",slot:"armor",rarity:"legendary",hp:4,xp:10,desc:"+4 Herzen, +10 XP",price:65},
-{id:"coin",name:"Glücksmünze",icon:"🪙",slot:"charm",rarity:"rare",xp:5,desc:"+5 XP pro richtiger Antwort",price:22},
-{id:"owlCharm",name:"Eulen-Amulett",icon:"🦉",slot:"charm",rarity:"epic",desc:"Ein Gratis-Hinweis pro Boss.",price:34},
-{id:"phoenix",name:"Phönix-Feder",icon:"🔥",slot:"charm",rarity:"legendary",hp:1,xp:10,desc:"+1 Herz, +10 XP",price:55}];
-const PETS=[
-{id:"owl",name:"Professor Flausch",icon:"🦉",desc:"Der weise Kauz sammelt Hinweise.",bonus:"Ein Gratis-Hinweis pro Boss.",type:"hint"},
-{id:"fox",name:"Funkenfuchs",icon:"🦊",desc:"Der flinke Fuchs findet Erfahrung.",bonus:"+3 XP pro richtiger Antwort.",type:"xp"},
-{id:"slime",name:"Glitzer-Schleim",icon:"🟢",desc:"Der kleine Schleim passt auf dich auf.",bonus:"Nach jedem Sieg +1 Herz.",type:"heal"},
-{id:"dragonPet",name:"Mini-Drache",icon:"🐲",desc:"Ein winziger Drache mit Mut.",bonus:"+1 Kraft bei Bossen.",type:"boss"}];
-const SKILLS=[
-{id:"focus",name:"Runenfokus",icon:"🔍",desc:"Ein Gratis-Hinweis pro Gebiet.",cost:1},
-{id:"vitality",name:"Lebenskraft",icon:"💚",desc:"Erhöht deine maximalen Herzen dauerhaft um 2.",cost:1},
-{id:"scholar",name:"Sternengelehrter",icon:"📚",desc:"+5 XP für jede richtige Antwort.",cost:1},
-{id:"fortune",name:"Goldenes Händchen",icon:"💎",desc:"+2 Runensplitter pro Sieg.",cost:2}];
-const ART={feather:{name:"Eulenfeder",icon:"🪶"},lens:{name:"Wahrheitslinse",icon:"🔮"},potion:{name:"Heiltrank",icon:"💚"}};
-let S=null,chosen="mage",timer=null,tutorialIndex=0;
-function allFoes(){return REGIONS.flatMap((r,ri)=>r.foes.map((e,ei)=>({...e,region:ri,regionName:r.name,regionIcon:r.icon,idx:ri*3+ei})))}
-const FOES=allFoes(),$item=id=>ITEMS.find(i=>i.id===id);
-function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),1900)}
-function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");scrollTo({top:0,behavior:"smooth"})}
-function page(id){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));renderPage(id)}
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
-document.querySelectorAll(".classbtn").forEach(b=>b.onclick=()=>{chosen=b.dataset.class;document.querySelectorAll(".classbtn").forEach(x=>x.classList.toggle("sel",x===b));toast("Klasse: "+CLASSES[chosen].name)});
-function fresh(){const c=CLASSES[chosen];return{name:$("heroName").value.trim()||"Held",klass:chosen,level:1,xp:0,totalXp:0,sp:0,hp:c.hp+1,maxHp:c.hp+1,foe:0,task:0,kills:0,coins:12,gear:["starterWand","coat"],equipped:{weapon:"starterWand",armor:"coat",charm:null},artifacts:{feather:chosen==="mage"?2:1,lens:0,potion:1},pets:[],pet:null,skills:[],freeHints:{pet:{},charm:{},focus:{}},tutorialDone:false,log:"Dein Abenteuer beginnt …",complete:false}};
-function save(){if(!S)return;try{localStorage.setItem(KEY,JSON.stringify(S));$("saveLabel").textContent="● GESPEICHERT"}catch(e){$("saveLabel").textContent="● SPEICHERN NICHT VERFÜGBAR"}}
-function queueSave(){ $("saveLabel").textContent="● SPEICHERT …";setTimeout(save,180)}
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!CLASSES[x.klass])return false;S=x;S.freeHints=S.freeHints||{pet:{},charm:{},focus:{}};S.artifacts=S.artifacts||{feather:0,lens:0,potion:0};S.gear=S.gear||["starterWand","coat"];S.equipped=S.equipped||{weapon:"starterWand",armor:"coat",charm:null};S.pets=S.pets||[];S.skills=S.skills||[];S.sp=S.sp||0;if(S.complete){finish();return true}screen("gameScreen");page("adventure");renderAll();toast("Spielstand geladen!");return true}catch(e){return false}}
-function currentFoe(){return FOES[S.foe]}function currentTask(){return currentFoe().tasks[S.task]}function xpNeed(){return 55+(S.level-1)*35}
-function bonus(k){return Object.values(S.equipped).filter(Boolean).map($item).filter(Boolean).reduce((a,x)=>a+(x[k]||0),0)}
-function power(){return 1+bonus("power")+(S.pet==="dragonPet"&&currentFoe()?.boss?1:0)}
-function stats(){ $("heroStatus").textContent=S.name+" · Lv. "+S.level;$("hearts").textContent="❤️".repeat(S.hp)+"🖤".repeat(Math.max(0,S.maxHp-S.hp));$("healthText").textContent=S.hp+" / "+S.maxHp+" Herzen";$("totalXp").textContent=S.totalXp+" ✨";$("coins").textContent=S.coins+" 💎";$("xpFill").style.width=Math.min(100,S.xp/xpNeed()*100)+"%";$("xpText").textContent=S.xp+" / "+xpNeed()+" XP bis Level "+(S.level+1);$("power").textContent=power();$("levelChip").textContent=S.level;$("petChip").textContent=S.pet?PETS.find(p=>p.id===S.pet).name:"Kein Pet"}
-function map(){ $("map").innerHTML=FOES.map((f,i)=>'<div class="node '+(i<S.foe?"done ":"")+(i===S.foe?"now":"")+'" title="'+f.name+'"><div class="ico">'+(i<S.foe?"✅":f.boss?"👑":f.icon)+'</div><b>'+(f.boss?"BOSS":(i+1)+". ETAPPE")+'</b><small>'+(i<S.foe?"Geschafft":i===S.foe?"Hier bist du":"Versiegelt")+'</small></div>').join("");$("regionLabel").textContent="REGION "+(Math.floor(S.foe/3)+1)+" / 4"}
-function renderBattle(){if(S.foe>=FOES.length){finish();return}const f=currentFoe(),t=currentTask();S.solved=false;$("stage").textContent=f.regionIcon+" "+f.regionName.toUpperCase();$("enemyCount").textContent="GEGNER "+(S.foe+1)+" / "+FOES.length;$("monster").textContent=f.icon;$("monster").className="monster";$("enemyName").textContent=f.name;$("enemyDesc").textContent=f.desc;$("hpText").textContent=(f.tasks.length-S.task)+" / "+f.tasks.length;$("hpFill").style.width=((f.tasks.length-S.task)/f.tasks.length*100)+"%";$("classChip").textContent=CLASSES[S.klass].icon+" "+CLASSES[S.klass].name;$("topic").textContent=t.topic;$("taskCount").textContent="RÄTSEL "+(S.task+1)+" / "+f.tasks.length;$("question").textContent=t.q;$("answer").value="";$("answer").disabled=false;$("answerForm").classList.remove("hidden");$("answerForm").querySelector("button").disabled=false;$("feedback").className="feedback";$("feedback").textContent=f.boss?"BOSS-KAMPF! Löse die Siegel nacheinander.":"Löse das Rätsel, um anzugreifen. Eine falsche Antwort kostet ein Herz."; $("solution").classList.add("hidden");$("log").textContent=S.log;stats();map();renderArtifacts();queueSave()}
-function renderArtifacts(){if(!S)return;const free=freeHint();$("artifactBar").innerHTML=[["feather","🪶 Eulenfeder"],["lens","🔮 Wahrheitslinse"],["potion","💚 Heiltrank"]].map(([k,n])=>'<button class="item" data-art="'+k+'" '+((!S.artifacts[k]&&!(k==="feather"&&free))||S.solved?"disabled":"")+'>'+n+' <span class="qty">×'+(S.artifacts[k]||0)+(k==="feather"&&free?" + GRATIS":"")+'</span></button>').join("");document.querySelectorAll("[data-art]").forEach(b=>b.onclick=()=>useArtifact(b.dataset.art))}
-function freeHint(){const f=currentFoe(),k=String(S.foe),r=String(f.region);if(f.boss&&S.pet==="owl"&&!S.freeHints.pet[k])return"pet";if(f.boss&&S.equipped.charm==="owlCharm"&&!S.freeHints.charm[k])return"charm";if(S.skills.includes("focus")&&!S.freeHints.focus[r])return"focus";return null}
-function useArtifact(k){if(S.solved)return;const t=currentTask();if(k==="feather"){const source=freeHint();if(source){S.freeHints[source][source==="focus"?String(currentFoe().region):String(S.foe)]=true;toast("Gratis-Hinweis aktiviert!")}else{if(!S.artifacts.feather)return;S.artifacts.feather--}$("solution").textContent="🪶 HINWEIS: "+t.hint;$("solution").classList.remove("hidden");$("feedback").className="feedback";$("feedback").textContent="Ein Hinweis ist freigeschaltet. Jetzt bist du dran!"}else if(k==="lens"){if(!S.artifacts.lens)return;S.artifacts.lens--;$("solution").textContent="🔮 LÖSUNGSWEG: "+t.solution;$("solution").classList.remove("hidden");$("feedback").textContent="Die Wahrheitslinse zeigt dir den Rechenweg."}else{if(!S.artifacts.potion)return;S.artifacts.potion--;const old=S.hp;S.hp=Math.min(S.maxHp,S.hp+2);$("feedback").className="feedback good";$("feedback").textContent="💚 Heiltrank! +"+(S.hp-old)+" Herzen."}stats();renderArtifacts();queueSave()}
-function xp(n){S.xp+=n;S.totalXp+=n;let old=S.level;while(S.xp>=xpNeed()){S.xp-=xpNeed();S.level++;S.sp++;S.maxHp++;S.hp=Math.min(S.maxHp,S.hp+1)}if(S.level>old){toast("⭐ LEVEL UP! Level "+S.level+" · Skillpunkt erhalten");float("LEVEL UP! ✨");particles($("arena"),25)}}
-function float(t){const e=document.createElement("div");e.className="float";e.textContent=t;e.style.left="45%";e.style.top="45%";$("arena").appendChild(e);setTimeout(()=>e.remove(),950)}
-function particles(target,n){const r=target.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement("i");e.className="particle";e.style.left=(r.width/2+(Math.random()-.5)*50)+"px";e.style.top=(r.height/3)+"px";e.style.setProperty("--dx",((Math.random()-.5)*240)+"px");e.style.setProperty("--dy",((Math.random()-.6)*200)+"px");e.style.background=["#ffd36e","#8ce9ca","#b39cff","#ff8290"][i%4];target.appendChild(e);setTimeout(()=>e.remove(),850)}}
-function submitAnswer(e){e.preventDefault();if(S.solved)return;let val=$("answer").value.trim().toLowerCase().replace(/s/g,"").replace(",",".");if(!val)return;const t=currentTask();let answer=t.a.toLowerCase().replace(/s/g,"");if(val===answer||Number(val)===Number(answer)){S.solved=true;const gain=15+CLASSES[S.klass].xp+bonus("xp")+(S.pet==="fox"?3:0)+(S.skills.includes("scholar")?5:0)+(currentFoe().boss?5:0);xp(gain);S.coins+=2+(S.skills.includes("fortune")?2:0);$("feedback").className="feedback good";$("feedback").textContent="✨ TREFFER! +"+gain+" XP · +"+(2+(S.skills.includes("fortune")?2:0))+" Runensplitter";$("answer").disabled=true;$("answerForm").querySelector("button").disabled=true;$("solution").textContent="📖 LÖSUNGSROLLE: "+t.solution;$("solution").classList.remove("hidden");const m=$("monster");m.classList.remove("damage");void m.offsetWidth;m.classList.add("damage");$("hpFill").style.width=((currentFoe().tasks.length-S.task-1)/currentFoe().tasks.length*100)+"%";$("hpText").textContent=(currentFoe().tasks.length-S.task-1)+" / "+currentFoe().tasks.length;float("+"+gain+" XP");particles($("enemy"),14);S.log="Du löst ein Wettbewerbsrätsel und erhältst "+gain+" XP.";stats();renderArtifacts();queueSave();setTimeout(()=>{if(S.task<currentFoe().tasks.length-1){S.task++;renderBattle()}else defeat()},850)}else{S.hp=Math.max(0,S.hp-1);$("feedback").className="feedback bad";$("feedback").textContent="💥 Noch nicht! Der Gegner kontert. Du verlierst 1 Herz. Du kannst es erneut versuchen.";const arena=$("arena");arena.classList.remove("hit");void arena.offsetWidth;arena.classList.add("hit");stats();if(S.hp===0){$("answer").disabled=true;$("answerForm").querySelector("button").disabled=true;$("solution").textContent="🛟 Rückzug ins Lager! Du bekommst 3 Herzen und darfst diesen Kampf erneut starten.";$("solution").classList.remove("hidden");const b=document.createElement("button");b.className="btn purple";b.textContent="IM LAGER AUFWACHEN";b.style.marginTop="8px";b.onclick=()=>{S.hp=Math.min(S.maxHp,3);S.task=0;renderBattle()};$("solution").appendChild(document.createElement("br"));$("solution").appendChild(b)}queueSave()}}
-$("answerForm").addEventListener("submit",submitAnswer);
-function defeat(){const f=currentFoe();S.kills++;S.task=0;S.hp=Math.min(S.maxHp,S.hp+1+(S.pet==="slime"?1:0));const pool=f.boss?["star","crystal","coin","owlCharm","phoenix","dragon","dragonArmor"]:["oak","leaf","coin"];const drop=pool[Math.floor(Math.random()*pool.length)];S.gear.push(drop);if(f.boss){const pet=PETS.find(p=>!S.pets.includes(p.id));if(pet){S.pets.push(pet.id);if(!S.pet)S.pet=pet.id;toast("🐾 Haustier gefunden: "+pet.name+"!")}}$("monster").classList.add("dead");$("arena").classList.add("win");particles($("enemy"),35);float("BESIEGT!");$("feedback").className="feedback good";$("feedback").textContent="🏆 "+f.name+" besiegt! +Herz-Regeneration und Beute erhalten!";$("solution").textContent="🎁 BEUTE: "+$item(drop).icon+" "+$item(drop).name+" · "+$item(drop).desc;$("solution").classList.remove("hidden");$("answerForm").classList.add("hidden");S.log="Gegner besiegt! Gefunden: "+$item(drop).name;renderArtifacts();stats();map();const b=document.createElement("button");b.className="btn gold";b.style.marginTop="10px";b.textContent=S.foe===FOES.length-1?"MATHE-KRISTALL RETTEN 🏆":"WEITER ZUM NÄCHSTEN GEGNER →";b.onclick=()=>{S.foe++;S.task=0;$("arena").classList.remove("win");if(S.foe>=FOES.length)finish();else renderBattle()};$("solution").appendChild(document.createElement("br"));$("solution").appendChild(b);toast(f.boss?"👑 BOSS BESIEGT!":"🏆 Monster besiegt!");queueSave()}
-function rarity(r){return{common:"Gewöhnlich",rare:"Selten",epic:"Episch",legendary:"Legendär"}[r]}
-function equip(id){const it=$item(id);if(!it||!S.gear.includes(id))return;const old=$item(S.equipped[it.slot]);S.equipped[it.slot]=id;S.maxHp+=(it.hp||0)-(old?.hp||0);S.hp=Math.min(S.maxHp,S.hp+Math.max(0,(it.hp||0)-(old?.hp||0)));toast(it.name+" angelegt!");renderPage("hero");stats();queueSave()}
-function renderHero(){const c=CLASSES[S.klass];$("heroIcon").textContent=c.icon;$("profileName").textContent=S.name;$("profileClass").textContent=c.name+" · Level "+S.level;$("perk").textContent=c.perk;$("slots").innerHTML=[["weapon","⚔️ Waffe"],["armor","🛡️ Rüstung"],["charm","💍 Amulett"]].map(([k,n])=>{const it=$item(S.equipped[k]);return '<div class="slot"><small>'+n+'</small><span>'+(it?it.icon:"◇")+'</span><b>'+(it?it.name:"Leer")+'</b></div>'}).join("");$("heroStats").innerHTML=[["Zauberkraft",power()],["Max. Herzen",S.maxHp],["Level",S.level],["Besiegte Gegner",S.kills],["Gesamt-XP",S.totalXp],["Runensplitter",S.coins]].map(([k,v])=>'<div class="statcell"><small>'+k+'</small><b>'+v+'</b></div>').join("");$("gearList").innerHTML=S.gear.map(id=>$item(id)).filter(Boolean).map(it=>'<div class="card"><div class="bigicon">'+it.icon+'</div><div class="rarity '+it.rarity+'">'+rarity(it.rarity)+'</div><h3>'+it.name+'</h3><p>'+it.desc+'</p><button class="btn purple" data-equip="'+it.id+'" '+(S.equipped[it.slot]===it.id?"disabled":"")+'>'+(S.equipped[it.slot]===it.id?"ANGELEGT":"ANLEGEN")+'</button></div>').join("");document.querySelectorAll("[data-equip]").forEach(b=>b.onclick=()=>equip(b.dataset.equip))}
-function renderBag(){const counts={};S.gear.forEach(id=>counts[id]=(counts[id]||0)+1);$("bagCount").textContent=S.gear.length+" AUSRÜSTUNG";$("bagList").innerHTML=Object.entries(counts).map(([id,n])=>{const it=$item(id);return '<div class="card"><div class="bigicon">'+it.icon+'</div><div class="rarity '+it.rarity+'">'+rarity(it.rarity)+'</div><h3>'+it.name+' ×'+n+'</h3><p>'+it.desc+'</p><button class="btn purple" data-equip="'+id+'" '+(S.equipped[it.slot]===id?"disabled":"")+'>'+(S.equipped[it.slot]===id?"ANGELEGT":"ANLEGEN")+'</button></div>'}).join("");document.querySelectorAll("#bagList [data-equip]").forEach(b=>b.onclick=()=>equip(b.dataset.equip));$("petList").innerHTML=PETS.map(p=>'<div class="card"><div class="bigicon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'<br><b style="color:#ffd36e">'+p.bonus+'</b></p><button class="btn purple" data-pet="'+p.id+'" '+(!S.pets.includes(p.id)||S.pet===p.id?"disabled":"")+'>'+(S.pet===p.id?"AKTIVER BEGLEITER":S.pets.includes(p.id)?"AUSWÄHLEN":"NOCH NICHT GEFUNDEN")+'</button></div>').join("");document.querySelectorAll("[data-pet]").forEach(b=>b.onclick=()=>{S.pet=b.dataset.pet;renderBag();stats();queueSave();toast("Haustier ausgewählt!")});$("petNote").textContent=S.pet?"Aktiver Begleiter: "+PETS.find(p=>p.id===S.pet).name+".":"Besiege einen Boss, um ein Haustier zu finden."}
-function renderSkills(){$("skillPoints").textContent=S.sp+" SKILLPUNKTE";$("skillsList").innerHTML=SKILLS.map(sk=>'<div class="card"><div class="bigicon">'+sk.icon+'</div><h3>'+sk.name+(S.skills.includes(sk.id)?" ✓":"")+'</h3><p>'+sk.desc+'</p><button class="btn purple" data-skill="'+sk.id+'" '+(S.skills.includes(sk.id)||S.sp<sk.cost?"disabled":"")+'>'+(S.skills.includes(sk.id)?"FREIGESCHALTET":sk.cost+" SKILLPUNKT(E) · FREISCHALTEN")+'</button></div>').join("");document.querySelectorAll("[data-skill]").forEach(b=>b.onclick=()=>{const sk=SKILLS.find(x=>x.id===b.dataset.skill);if(!sk||S.sp<sk.cost||S.skills.includes(sk.id))return;S.sp-=sk.cost;S.skills.push(sk.id);if(sk.id==="vitality"){S.maxHp+=2;S.hp+=2}renderSkills();stats();queueSave();toast(sk.name+" freigeschaltet!")})}
-function renderShop(){const offers=["oak","leaf","star","crystal","coin","phoenix"];$("shopCoins").textContent=S.coins+" 💎";$("shopList").innerHTML=offers.map(id=>{const it=$item(id);return '<button class="shopitem" data-buy="'+id+'" '+(S.coins<it.price?"disabled":"")+'><b>'+it.icon+" "+it.name+'</b><small>'+it.desc+'</small><em>'+it.price+' 💎 kaufen</em></button>'}).join("");document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const it=$item(b.dataset.buy);if(S.coins<it.price)return;S.coins-=it.price;S.gear.push(it.id);renderShop();stats();queueSave();toast(it.name+" gekauft!")})}
-function renderPage(id){if(id==="hero")renderHero();if(id==="bag")renderBag();if(id==="skills")renderSkills();if(id==="shop")renderShop()}
-function renderAll(){stats();renderMap();renderBattle()}
-function finish(){S.complete=true;save();screen("endScreen");$("endText").textContent="Großartig, "+S.name+"! Du hast vier Gebiete durchquert und die Runenmagie gerettet."; $("endStats").innerHTML=["⭐ Level "+S.level,"✨ "+S.totalXp+" XP","👾 "+S.kills+" Gegner","🐾 "+S.pets.length+" Haustiere","💎 "+S.coins+" Splitter"].map(x=>"<span>"+x+"</span>").join("");particles($("endScreen"),40)}
-function runTutorial(){tutorialIndex=0;$("tutorial").classList.remove("hidden");tutorialStep()}
-const STEPS=[
-{target:"#map",title:"Das ist deine Weltkarte!",text:"Hier siehst du alle Gegner. Besiegst du einen, wird der nächste Weg freigeschaltet."},
-{target:"#monster",title:"Dein Gegner!",text:"Jeder Gegner bewacht eine Matheaufgabe. Hover mit der Maus über das Monster – es reagiert auf dich!"},
-{target:"#answer",title:"Hier rechnest du.",text:"Lies die Aufgabe und gib dein Ergebnis hier ein. Manche Antworten sind Zahlen, manche Brüche wie 5/14."},
-{target:"#answerForm button",title:"Zeit für einen Zauber!",text:"Mit diesem Button prüfst du deine Antwort. Richtig = Angriff, XP und Runensplitter!"},
-{target:"#artifactBar",title:"Deine Artefakte.",text:"Die Eulenfeder gibt Hinweise, die Wahrheitslinse zeigt Lösungswege und der Heiltrank stellt Herzen wieder her."},
-{target:'.nav button[data-page="bag"]',title:"Rucksack und Haustiere.",text:"Im Rucksack legst du Ausrüstung an. Besiegte Bosse können neue Haustiere freischalten."},
-{target:'.nav button[data-page="skills"]',title:"Der Fähigkeitenbaum.",text:"Bei Levelaufstiegen erhältst du Skillpunkte. Schalte damit dauerhafte Boni frei!"}
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var SAVE_KEY="mathequest_runenpruefung_v3";
+var chosenClass="mage",game=null,tutorialIndex=0,toastTimer=null;
+var REGIONS=[
+ {name:"Wald der Zahlen",icon:"🌲",sub:"Tabellen und Terme"},
+ {name:"Kristallhöhlen",icon:"💎",sub:"Prozente, Zeit und Winkel"},
+ {name:"Spiegelwüste",icon:"🏜️",sub:"Symmetrie und Wahrscheinlichkeit"},
+ {name:"Drachenbibliothek",icon:"🏰",sub:"Verhältnisse und Flächen"}
 ];
-function tutorialStep(){const st=STEPS[tutorialIndex],target=document.querySelector(st.target);$("tStep").textContent="TUTORIAL "+(tutorialIndex+1)+" / "+STEPS.length;$("tTitle").textContent=st.title;$("tText").textContent=st.text;$("tNext").textContent=tutorialIndex===STEPS.length-1?"Los geht's!":"Weiter →";if(!target){$("spot").style.display="none";$("arrow").style.display="none";return}const r=target.getBoundingClientRect();$("spot").style.display="block";$("spot").style.top=(r.top-5)+"px";$("spot").style.left=(r.left-5)+"px";$("spot").style.width=(r.width+10)+"px";$("spot").style.height=(r.height+10)+"px";$("arrow").style.display="block";$("arrow").style.top=Math.max(8,r.top-48)+"px";$("arrow").style.left=Math.min(innerWidth-50,Math.max(8,r.left+r.width/2-15))+"px";$("arrow").textContent="⬇"}
-function closeTutorial(){ $("tutorial").classList.add("hidden");S.tutorialDone=true;queueSave()}
-$("tNext").onclick=()=>{tutorialIndex++;if(tutorialIndex>=STEPS.length)closeTutorial();else tutorialStep()};
-$("tSkip").onclick=closeTutorial;addEventListener("resize",()=>{if(!$("tutorial").classList.contains("hidden"))tutorialStep()});
-$("startBtn").onclick=()=>{S=fresh();save();screen("gameScreen");page("adventure");renderAll();runTutorial()};
-$("continueBtn").onclick=()=>load();
-$("deleteSaveBtn").onclick=()=>{if(confirm("Gespeicherten Spielstand löschen?")){localStorage.removeItem(KEY);location.reload()}};
-$("saveBtn").onclick=()=>{save();toast("Spielstand gespeichert!")};
-$("restartBtn").onclick=()=>{if(confirm("Neues Abenteuer starten? Der alte Spielstand wird ersetzt.")){$("heroName").value=S.name;S=fresh();save();renderAll();page("adventure");toast("Neues Abenteuer beginnt!")}};
-$("endContinue").onclick=()=>{screen("gameScreen");page("hero")};
-if(localStorage.getItem(KEY)){$("continueBtn").classList.remove("hidden");$("deleteSaveBtn").classList.remove("hidden");$("startBtn").textContent="NEUES ABENTEUER STARTEN"}
-addEventListener("beforeunload",save);
+var TASKS=[
+ {id:"p1a",code:"P1 a",region:0,topic:"ZAHLEN UND TERME",enemy:"Zahlen-Schleim",icon:"🟢",role:"TABELLENWÄCHTER",desc:"Er bewacht die erste Zahlentafel.",title:"Das fehlende Ergebnis",prompt:"In einer Zahlentabelle stehen x = 8 und y = 5. Berechne den fehlenden Wert des Terms 2x − y.",visual:'<table class="data-table"><tr><th>Aufgabe</th><th>x</th><th>y</th><th>2x − y</th></tr><tr><td>a)</td><td>8</td><td>5</td><td>?</td></tr></table>',kind:"number",answer:11,answerLabel:"Wert von 2x − y",hint:"Setze x = 8 und y = 5 in den Term ein. Achte auf die Reihenfolge: erst 2 · x, dann y abziehen.",solution:"2 · 8 − 5 = 16 − 5 = 11. Der fehlende Tabellenwert ist 11."},
+ {id:"p1b",code:"P1 b",region:0,topic:"GLEICHUNGEN",enemy:"Formel-Kobold",icon:"👺",role:"FORMELWÄCHTER",desc:"Dieser Kobold lässt nur Menschen mit Gleichungsblick passieren.",title:"Die unbekannte Zahl",prompt:"Für eine Tabellenzeile gilt y = −5 und 2x − y = 13. Welche Zahl muss x sein?",visual:'<table class="data-table"><tr><th>Aufgabe</th><th>x</th><th>y</th><th>2x − y</th></tr><tr><td>b)</td><td>?</td><td>−5</td><td>13</td></tr></table>',kind:"number",answer:4,answerLabel:"Wert von x",hint:"Setze y = −5 ein. Dann steht dort 2x − (−5) = 13. Minus minus wird plus.",solution:"2x + 5 = 13. Also 2x = 8 und x = 4."},
+ {id:"p1c",code:"P1 c",region:0,topic:"ZAHLENPAARE",enemy:"Tabellen-Troll",icon:"🧌",role:"RUNENBOSS",boss:true,desc:"Der Troll verlangt ein selbst gefundenes Zahlenpaar.",title:"Finde ein Zahlenpaar",prompt:"Finde ein neues Zahlenpaar aus ganzen Zahlen (x | y), das die Bedingung 2x − y = 7 erfüllt. Es darf nicht eines der beiden vorherigen Paare sein.",visual:'<div class="visual-row"><span class="visual-pill">2x − y = 7</span><span class="visual-arrow">→</span><span class="visual-pill">x = ? &nbsp; y = ?</span></div>',kind:"pair",answer:true,answerLabel:"Zahlenpaar im Format x|y",answerHelp:"Beispiel für die Eingabe: 4|1. Du darfst auch ein anderes passendes ganzzahliges Paar finden.",hint:"Wähle zuerst einen x-Wert. Berechne danach y = 2x − 7. Prüfe, dass das Paar nicht schon in a) oder b) vorkam.",solution:"Zum Beispiel x = 4 ergibt y = 2 · 4 − 7 = 1. Das Paar (4 | 1) erfüllt die Bedingung. Es gibt viele weitere Möglichkeiten."},
+
+ {id:"p2a",code:"P2 a",region:1,topic:"PROZENTRECHNUNG",enemy:"Prozent-Pilz",icon:"🍄",role:"RABATTWÄCHTER",desc:"Er versteckt sich zwischen zwei Preisen.",title:"Zwei Preise vergleichen",prompt:"Eine einzelne Kajakstunde kostet 25 €. Eine Doppelstunde kostet 40 €. Um wie viel Prozent sind zwei Einzelstunden teurer als eine Doppelstunde?",visual:'<div class="visual-row"><span class="visual-pill">2 × 25 € = 50 €</span><span class="visual-arrow">vs.</span><span class="visual-pill">Doppelstunde: 40 €</span></div>',kind:"number",answer:25,answerLabel:"Prozent (ohne %-Zeichen)",hint:"Vergleiche den Aufpreis mit dem Preis der Doppelstunde. Der Unterschied beträgt 10 €; setze diese 10 € ins Verhältnis zu 40 €.",solution:"Zwei Einzelstunden kosten 50 €. Der Unterschied zu 40 € beträgt 10 €. 10 : 40 = 0,25 = 25 %."},
+ {id:"p2b",code:"P2 b",region:1,topic:"PROZENTRECHNUNG",enemy:"Rabatt-Rabe",icon:"🐦‍⬛",role:"PREISWÄCHTER",desc:"Er verdreht gern den Grundwert – pass gut auf.",title:"Die umgekehrte Frage",prompt:"Um wie viel Prozent ist die Doppelstunde für 40 € günstiger als zwei Einzelstunden für zusammen 50 €?",visual:'<div class="visual-row"><span class="visual-pill">Ausgangspreis 50 €</span><span class="visual-arrow">− 10 €</span><span class="visual-pill">Neuer Preis 40 €</span></div>',kind:"number",answer:20,answerLabel:"Prozent (ohne %-Zeichen)",hint:"Diesmal sind die 50 € der Vergleichspreis. Berechne den Unterschied von 10 € als Anteil von 50 €.",solution:"10 : 50 = 0,2 = 20 %. Die Doppelstunde ist 20 % günstiger."},
+ {id:"p3a",code:"P3 a",region:1,topic:"ZEIT UND VERHÄLTNISSE",enemy:"Uhren-Golem",icon:"⏳",role:"ZEITWÄCHTER",desc:"Er zählt jede Unterrichtsminute mit.",title:"Die Unterrichtszeit",prompt:"Drei Schulen haben gleich viele Unterrichtsminuten pro Tag. In einer Schule gibt es 8 Stunden zu je 45 Minuten. Eine zweite Schule verteilt dieselbe Zeit auf 6 gleich lange Stunden. Wie viele Minuten dauert eine Stunde dort?",visual:'<div class="visual-row"><span class="visual-pill">8 × 45 min</span><span class="visual-arrow">=</span><span class="visual-pill">6 × ? min</span></div>',kind:"number",answer:60,answerLabel:"Minuten",hint:"Berechne zuerst die gesamte Unterrichtszeit: 8 · 45 Minuten. Teile diese anschließend durch 6.",solution:"8 · 45 = 360 Minuten insgesamt. 360 : 6 = 60 Minuten pro Unterrichtsstunde."},
+ {id:"p3b",code:"P3 b",region:1,topic:"ZEIT UND VERHÄLTNISSE",enemy:"Minuten-Mimic",icon:"🕰️",role:"TAKTWÄCHTER",desc:"Er macht jede Stunde fünf Minuten kürzer.",title:"Wie viele Stunden bleiben?",prompt:"Eine dritte Schule hat ebenfalls 360 Unterrichtsminuten am Tag. Ihre Unterrichtsstunden sind jeweils 5 Minuten kürzer als 45 Minuten. Wie viele Unterrichtsstunden gibt es dort?",visual:'<div class="visual-row"><span class="visual-pill">45 − 5 = 40 min</span><span class="visual-arrow">·</span><span class="visual-pill">360 min insgesamt</span></div>',kind:"number",answer:9,answerLabel:"Anzahl der Unterrichtsstunden",hint:"Eine Unterrichtsstunde dauert 45 − 5 = 40 Minuten. Teile die Gesamtzeit 360 Minuten durch 40.",solution:"360 : 40 = 9. Es gibt 9 Unterrichtsstunden."},
+ {id:"p4",code:"P4",region:1,topic:"GEOMETRIE · WINKEL",enemy:"Winkel-Wächter",icon:"📐",role:"GEOMETRIE-BOSS",boss:true,desc:"Drei Winkel versiegeln den Durchgang.",title:"Das Dreieck der Winkel",prompt:"Zwei parallele Geraden g und h sind gegeben. Der eingezeichnete Nebenwinkel bei A beträgt 118°. Das Dreieck ABC hat bei C einen rechten Winkel. Außerdem halbiert h den Winkel δ bei D. Bestimme α, β und δ.",visual:'<div class="visual-row"><span class="visual-pill">Nebenwinkel: 118°</span><span class="visual-pill">Winkel C: 90°</span><span class="visual-pill">h halbiert δ</span></div>',kind:"tuple",answer:[62,28,56],answerLabel:"Drei Winkel in der Reihenfolge α, β, δ",answerHelp:"Trenne die drei Ergebnisse mit Kommas, zum Beispiel: 60, 30, 45.",hint:"Nebenwinkel ergänzen sich zu 180°. Danach gilt die Winkelsumme im Dreieck. Weil h den Winkel δ halbiert, ist δ doppelt so groß wie der entsprechende Teilwinkel.",solution:"α = 180° − 118° = 62°. Im rechtwinkligen Dreieck ist β = 180° − 90° − 62° = 28°. Da h den Winkel δ halbiert, gilt δ = 2 · 28° = 56°."},
+
+ {id:"p5a",code:"P5 a",region:2,topic:"SYMMETRIE",enemy:"Spiegelgeist",icon:"🪞",role:"SPIEGELWÄCHTER",desc:"Er prüft, welche Buchstabenfolgen sich spiegeln lassen.",title:"Senkrechte Spiegelachse",prompt:"Betrachte die sechs dreibuchstabigen Namen unten. Welche davon besitzen eine senkrechte Symmetrieachse?",visual:'<div class="name-tiles"><span class="name-tile">ADA</span><span class="name-tile">IXI</span><span class="name-tile">ONO</span><span class="name-tile">AVA</span><span class="name-tile">BOB</span><span class="name-tile">ISI</span></div>',kind:"set",answer:["IXI","AVA"],answerLabel:"Alle passenden Namen",answerHelp:"Trenne die Namen mit Komma oder Leerzeichen. Groß- und Kleinschreibung ist egal.",hint:"Prüfe die Form des mittleren Buchstabens und vergleiche die Buchstaben links und rechts von der Spiegelachse.",solution:"IXI und AVA besitzen eine senkrechte Symmetrieachse."},
+ {id:"p5b",code:"P5 b",region:2,topic:"SYMMETRIE",enemy:"Achsenschlange",icon:"🐍",role:"SPIEGELWÄCHTER",desc:"Diesmal verläuft die Spiegelachse waagerecht.",title:"Waagerechte Spiegelachse",prompt:"Welche der sechs Namen haben eine waagerechte (horizontale) Symmetrieachse?",visual:'<div class="name-tiles"><span class="name-tile">ADA</span><span class="name-tile">IXI</span><span class="name-tile">ONO</span><span class="name-tile">AVA</span><span class="name-tile">BOB</span><span class="name-tile">ISI</span></div>',kind:"set",answer:["IXI","BOB"],answerLabel:"Alle passenden Namen",answerHelp:"Trenne die Namen mit Komma oder Leerzeichen.",hint:"Stelle dir eine waagerechte Linie durch die Mitte jedes Buchstabens vor. Ober- und Unterseite müssen zueinander passen.",solution:"IXI und BOB haben eine waagerechte Symmetrieachse."},
+ {id:"p5c",code:"P5 c",region:2,topic:"PUNKTSYMMETRIE",enemy:"Doppelbild-Dämon",icon:"👁️",role:"RUNENBOSS",boss:true,desc:"Nur punktgespiegelte Namen bestehen diese Prüfung.",title:"Punktsymmetrie ohne Achse",prompt:"Welche Namen sind punktsymmetrisch, besitzen aber keine Symmetrieachse?",visual:'<div class="name-tiles"><span class="name-tile">ADA</span><span class="name-tile">IXI</span><span class="name-tile">ONO</span><span class="name-tile">AVA</span><span class="name-tile">BOB</span><span class="name-tile">ISI</span></div>',kind:"set",answer:["ONO","ISI"],answerLabel:"Alle passenden Namen",answerHelp:"Trenne die Namen mit Komma oder Leerzeichen.",hint:"Bei Punktsymmetrie sieht die Figur nach einer Drehung um 180° gleich aus. Sie muss dabei keine Spiegelachse besitzen.",solution:"ONO und ISI sind punktsymmetrisch, aber nicht achsensymmetrisch."},
+
+ {id:"p6a",code:"P6 a",region:2,topic:"WAHRSCHEINLICHKEIT",enemy:"Würfel-Wicht",icon:"🎲",role:"WÜRFELWÄCHTER",desc:"Sein Würfel trägt sechs verschiedene Buchstabenflächen.",title:"Ein günstiger Wurf",prompt:"Ein Würfel ist mit S, I, E, B, E und N beschriftet. Wie groß ist die Wahrscheinlichkeit, bei einem Wurf ein I oder ein E zu erhalten?",visual:'<div class="cube-net"><span></span><span class="cube-face">S</span><span></span><span></span><span class="cube-face">E</span><span class="cube-face">I</span><span class="cube-face">N</span><span></span><span></span><span class="cube-face">E</span><span></span><span></span><span></span><span class="cube-face">B</span><span></span><span></span></div>',kind:"fraction",answer:[1,2],answerLabel:"Wahrscheinlichkeit als Bruch",answerHelp:"Gib einen gekürzten Bruch ein, zum Beispiel 3/4. Dezimalzahlen gehen auch.",hint:"Es gibt 6 gleich wahrscheinliche Seiten. Günstig sind eine I-Seite und zwei E-Seiten.",solution:"Es gibt 3 günstige Seiten von 6. Die Wahrscheinlichkeit ist 3/6 = 1/2."},
+ {id:"p6b",code:"P6 b",region:2,topic:"WAHRSCHEINLICHKEIT",enemy:"Doppelwurf-Drache",icon:"🐲",role:"WAHRSCHEINLICHKEITS-BOSS",boss:true,desc:"Zwei Würfe müssen die Buchstaben I und E zeigen.",title:"Zwei Würfe, zwei Buchstaben",prompt:"Der Würfel mit den Seiten S, I, E, B, E und N wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit, dass bei den zwei Würfen ein I und ein E fallen – in beliebiger Reihenfolge?",visual:'<div class="visual-row"><span class="visual-pill">Wurf 1</span><span class="visual-arrow">+</span><span class="visual-pill">Wurf 2</span><span class="visual-arrow">→</span><span class="visual-pill">I und E</span></div>',kind:"fraction",answer:[1,9],answerLabel:"Wahrscheinlichkeit als gekürzter Bruch",answerHelp:"Beispiel für ein Bruchergebnis: 1/6.",hint:"Es gibt zwei Reihenfolgen: erst I, dann E; oder erst E, dann I. Die Wahrscheinlichkeit für I ist 1/6, für E 2/6.",solution:"2 · (1/6) · (2/6) = 4/36 = 1/9. Die Reihenfolge kann auf zwei Arten auftreten."},
+
+ {id:"p7a",code:"P7 a",region:2,topic:"SEITENVERHÄLTNISSE",enemy:"Pixel-Falke",icon:"⌚",role:"VERHÄLTNISWÄCHTER",desc:"Er schützt das richtige Verhältnis von Länge und Breite.",title:"Die Breite des Displays",prompt:"Ein Smartwatch-Display ist 480 Pixel lang. Das Seitenverhältnis Länge : Breite beträgt 4 : 3. Wie viele Pixel breit ist das Display?",visual:'<div class="ratio-display"><div class="ratio-watch"><div class="watch-face"></div></div><span class="visual-pill">Länge: 480 px</span><span class="visual-pill">Verhältnis: 4 : 3</span></div>',kind:"number",answer:360,answerLabel:"Breite in Pixeln",hint:"Die 480 Pixel entsprechen den 4 Teilen. Berechne erst einen Teil (480 : 4) und multipliziere anschließend mit 3.",solution:"480 : 4 = 120 Pixel pro Verhältnis-Teil. 120 · 3 = 360 Pixel."},
+ {id:"p7b",code:"P7 b",region:2,topic:"SEITENVERHÄLTNISSE",enemy:"Format-Phantom",icon:"📱",role:"FORMATWÄCHTER",desc:"Es sucht das vollständig gekürzte Verhältnis.",title:"Ein anderes Display",prompt:"Ein zweites Display ist 480 Pixel lang und 270 Pixel breit. Gib das vollständig gekürzte Seitenverhältnis Länge : Breite an.",visual:'<div class="visual-row"><span class="visual-pill">480 px</span><span class="visual-arrow">:</span><span class="visual-pill">270 px</span></div>',kind:"ratio",answer:[16,9],answerLabel:"Gekürztes Verhältnis (z. B. 4:3)",hint:"Kürze beide Zahlen durch ihren größten gemeinsamen Teiler.",solution:"480 : 270. Beide Zahlen lassen sich durch 30 teilen: 480 : 30 = 16 und 270 : 30 = 9. Das Verhältnis ist 16 : 9."},
+
+ {id:"p8a",code:"P8 a",region:3,topic:"FLÄCHENINHALT",enemy:"Quadrat-Konstrukt",icon:"◩",role:"FLÄCHENWÄCHTER",desc:"Ein Quadrat verbirgt ein kleineres Quadrat.",title:"Die graue Fläche",prompt:"Ein großes Quadrat hat die Seitenlänge 3x. Darin liegt ein weißes Quadrat mit Seitenlänge x. Der graue Bereich ist die Fläche außerhalb des kleinen Quadrats. Welcher Koeffizient steht vor x², wenn du den grauen Flächeninhalt vereinfachst?",visual:'<div class="squares"><svg viewBox="0 0 250 190" role="img" aria-label="Großes graues Quadrat mit Seitenlänge 3x und kleinem weißem Quadrat mit Seitenlänge x"><rect x="38" y="12" width="174" height="164" fill="#758797" stroke="#d4e0e6" stroke-width="2"/><rect x="96" y="68" width="58" height="52" fill="#f3f4ed" stroke="#344a5c" stroke-width="2"/><text x="125" y="9" text-anchor="middle" fill="#f0d18a" font-size="12">3x</text><text x="125" y="137" text-anchor="middle" fill="#263849" font-size="12">x</text><text x="22" y="97" text-anchor="middle" fill="#f0d18a" font-size="12">3x</text></svg></div>',kind:"number",answer:8,answerLabel:"Koeffizient vor x²",hint:"Berechne die große Fläche und ziehe davon die Fläche des kleinen Quadrats ab. Beim Quadrat gilt: Fläche = Seite · Seite.",solution:"Großes Quadrat: (3x)² = 9x². Kleines Quadrat: x². Grau: 9x² − x² = 8x². Der Koeffizient ist 8."},
+ {id:"p8b",code:"P8 b",region:3,topic:"FLÄCHENVERHÄLTNISSE",enemy:"Runenwyrm",icon:"🐉",role:"END-BOSS",boss:true,desc:"Die letzte Rune prüft, ob du Flächenverhältnisse verstehst.",title:"Der Anteil des inneren Quadrats",prompt:"Welchen Anteil hat die Fläche des inneren weißen Quadrats an der Fläche des äußeren Quadrats? Gib das Ergebnis als gekürzten Bruch an.",visual:'<div class="visual-row"><span class="visual-pill">Innen: x²</span><span class="visual-arrow">÷</span><span class="visual-pill">Außen: 9x²</span></div>',kind:"fraction",answer:[1,9],answerLabel:"Anteil als gekürzter Bruch",hint:"Setze die Flächen ins Verhältnis: x² geteilt durch (3x)². Kürze anschließend x² heraus.",solution:"x² : 9x² = 1/9. Die innere Fläche ist ein Neuntel der äußeren Quadratfläche."}
+];
+var CLASSES={
+ mage:{name:"Runenmagier",icon:"🧙",hp:4,hints:5,xp:0},
+ goblin:{name:"Goblin-Tüftler",icon:"👺",hp:4,hints:3,xp:5},
+ knight:{name:"Kristallritter",icon:"🛡️",hp:6,hints:3,xp:0}
+};
+function toast(message){
+ $("toast").textContent=message;$("toast").classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){$("toast").classList.remove("show");},2100);
+}
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active");});
+ $(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+}
+function saveGame(){
+ if(!game)return;
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(game));$("saveStatus").textContent="● GESPEICHERT";}
+ catch(e){$("saveStatus").textContent="● SPEICHERN NICHT VERFÜGBAR";}
+}
+function newGame(){
+ var c=CLASSES[chosenClass];
+ game={name:$("heroName").value.trim()||"Runenmeister",klass:chosenClass,index:0,solved:[],level:1,xp:0,totalXp:0,gems:0,hp:c.hp,maxHp:c.hp,hints:c.hints,usedHints:0,tutorialSeen:false,answerLocked:false};
+ saveGame();showScreen("gameScreen");$("tutorialButton").classList.remove("hidden");renderAll();
+ if(!game.tutorialSeen)runTutorial();
+}
+function loadGame(){
+ try{
+  var saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+  if(!saved||!CLASSES[saved.klass])return false;
+  game=saved;game.solved=game.solved||[];game.hints=Number.isFinite(game.hints)?game.hints:3;game.usedHints=game.usedHints||0;game.maxHp=game.maxHp||CLASSES[game.klass].hp;game.hp=Number.isFinite(game.hp)?game.hp:game.maxHp;game.gems=game.gems||0;game.xp=game.xp||0;game.totalXp=game.totalXp||0;game.level=game.level||1;
+  if(game.index>=TASKS.length){completeGame();return true;}
+  showScreen("gameScreen");$("tutorialButton").classList.remove("hidden");renderAll();toast("Spielstand geladen!");return true;
+ }catch(e){return false;}
+}
+function currentTask(){return TASKS[game.index];}
+function renderStats(){
+ var c=CLASSES[game.klass],need=game.level*100;
+ $("heroStatus").textContent=game.name+" · Lv. "+game.level;
+ $("xpFill").style.width=Math.min(100,game.xp/need*100)+"%";
+ $("xpText").textContent=game.xp+" / "+need+" XP bis Level "+(game.level+1);
+ $("hearts").textContent="❤️".repeat(game.hp)+"🖤".repeat(Math.max(0,game.maxHp-game.hp));
+ $("healthText").textContent=game.hp+" von "+game.maxHp+" Herzen";
+ $("totalXp").textContent=game.totalXp+" ✨";$("gems").textContent=game.gems+" 💎";
+ $("hintCount").textContent=game.hints+" übrig";
+ $("solvedCount").textContent=game.solved.length;$("correctCount").textContent=game.solved.length;$("usedHints").textContent=game.usedHints;
+ $("progressText").textContent=game.solved.length+" / "+TASKS.length+" Prüfungen";
+ $("progressFill").style.width=(game.solved.length/TASKS.length*100)+"%";
+}
+function renderRegions(){
+ var html="";
+ REGIONS.forEach(function(r,i){
+  var count=TASKS.filter(function(t){return t.region===i;}).length;
+  var done=TASKS.filter(function(t){return t.region===i&&game.solved.indexOf(t.id)>=0;}).length;
+  var current=currentTask()&&currentTask().region===i;
+  html+='<div class="region-item '+(current?"current":"")+'"><span class="region-icon">'+r.icon+'</span><div><div class="region-name">'+r.name+'</div><div class="region-sub">'+r.sub+'</div></div><span class="region-count">'+done+'/'+count+'</span></div>';
+ });
+ $("regionList").innerHTML=html;
+}
+function renderBattle(){
+ if(!game||game.index>=TASKS.length){completeGame();return;}
+ var t=currentTask();
+ $("regionTag").textContent=REGIONS[t.region].icon+" "+REGIONS[t.region].name;
+ $("taskTag").textContent="PRÜFUNG "+String(game.index+1).padStart(2,"0")+" / "+TASKS.length;
+ $("enemyAvatar").textContent=t.icon;$("enemyName").textContent=t.enemy;$("enemyRole").textContent=t.role;
+ $("enemyDesc").textContent=t.desc;$("enemyHealth").style.width="100%";$("enemyHealthText").textContent="1 / 1";
+ $("problemCode").textContent=t.code+" · "+t.topic;$("problemPoints").textContent="+"+(20+CLASSES[game.klass].xp)+" XP";
+ $("questionTitle").textContent=t.title;$("questionText").textContent=t.prompt;
+ if(t.visual){$("questionVisual").innerHTML=t.visual;$("questionVisual").classList.remove("hidden");}
+ else{$("questionVisual").innerHTML="";$("questionVisual").classList.add("hidden");}
+ $("answerLabel").textContent=t.answerLabel||"Deine Antwort";
+ $("answerInput").value="";$("answerInput").disabled=false;$("submitButton").disabled=false;
+ $("answerInput").placeholder=t.kind==="pair"?"z. B. 4|1":t.kind==="fraction"?"z. B. 1/2":t.kind==="set"?"z. B. IXI, AVA":t.kind==="tuple"?"z. B. 62, 28, 56":"Ergebnis eingeben …";
+ $("answerInput").inputMode=(t.kind==="set"||t.kind==="pair"||t.kind==="ratio")?"text":"decimal";
+ $("answerHelp").textContent=t.answerHelp||"Gib dein Ergebnis ein. Du kannst es jederzeit erneut versuchen.";
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("solution").className="solution";$("solution").textContent="";
+ $("hintText").className="hint-text";$("hintText").textContent="";
+ $("hintButton").disabled=game.hints<=0;$("hintButton").textContent=game.hints>0?"🪶 Hinweis zeigen":"Keine Hinweisfedern";
+ $("submitButton").classList.remove("hidden");$("answerForm").classList.remove("hidden");
+ $("nextButton").classList.add("hidden");$("enemyAvatar").classList.remove("hit");
+ renderStats();renderRegions();saveGame();
+}
+function renderAll(){renderStats();renderRegions();renderBattle();}
+function parseFraction(value){
+ var s=String(value).trim().replace(",",".");
+ if(s.indexOf("/")>=0){
+  var p=s.split("/");
+  if(p.length!==2)return NaN;
+  var n=Number(p[0]),d=Number(p[1]);return d===0?NaN:n/d;
+ }
+ return Number(s);
+}
+function normalizeSet(value){
+ return String(value).toUpperCase().replace(/UND/g," ").replace(/[^A-Z]+/g," ").trim().split(/\s+/).filter(Boolean).sort().join("|");
+}
+function isCorrect(task,value){
+ var s=String(value).trim();
+ if(task.kind==="number"){
+  var n=Number(s.replace("%","").replace(",",".").replace(/\s/g,""));
+  return Number.isFinite(n)&&Math.abs(n-task.answer)<0.000001;
+ }
+ if(task.kind==="fraction"){
+  var f=parseFraction(s);return Number.isFinite(f)&&Math.abs(f-task.answer[0]/task.answer[1])<0.000001;
+ }
+ if(task.kind==="ratio"){
+  var p=s.replace(/\s/g,"").replace("/",":").split(":");
+  if(p.length!==2)return false;
+  var a=Number(p[0]),b=Number(p[1]);
+  return Number.isFinite(a)&&Number.isFinite(b)&&b!==0&&Math.abs(a/b-task.answer[0]/task.answer[1])<0.000001;
+ }
+ if(task.kind==="tuple"){
+  var values=s.replace(/[°αβδ]/gi,"").split(/[;,\s]+/).filter(Boolean).map(Number);
+  return values.length===3&&values.every(Number.isFinite)&&values[0]===62&&values[1]===28&&values[2]===56;
+ }
+ if(task.kind==="set"){
+  return normalizeSet(s)===task.answer.slice().sort().join("|");
+ }
+ if(task.kind==="pair"){
+  var m=s.match(/^\s*\(?\s*(-?\d+)\s*[|,;]\s*(-?\d+)\s*\)?\s*$/);
+  if(!m)return false;
+  var x=Number(m[1]),y=Number(m[2]);
+  return Number.isInteger(x)&&Number.isInteger(y)&&(2*x-y===7)&&!(x===8&&y===5)&&!(x===4&&y===-5);
+ }
+ return false;
+}
+function gainXp(amount){
+ game.xp+=amount;game.totalXp+=amount;
+ while(game.xp>=game.level*100){game.xp-=game.level*100;game.level++;game.maxHp++;game.hp=Math.min(game.maxHp,game.hp+1);toast("LEVEL UP! Du bist jetzt Level "+game.level+".");}
+}
+function submitAnswer(event){
+ event.preventDefault();
+ if(game.answerLocked)return;
+ var t=currentTask(),value=$("answerInput").value.trim();
+ if(!value){$("answerInput").focus();return;}
+ if(isCorrect(t,value)){
+  game.answerLocked=true;
+  game.solved=game.solved.indexOf(t.id)>=0?game.solved:game.solved.concat([t.id]);
+  var reward=20+CLASSES[game.klass].xp+(t.boss?10:0);
+  gainXp(reward);game.gems+=t.boss?3:1;
+  $("feedback").className="feedback show good";
+  $("feedback").textContent="✦ Richtig! Du hast das Runensiegel gebrochen. +"+reward+" XP und "+(t.boss?3:1)+" Runensplitter.";
+  $("solution").className="solution show";$("solution").textContent="📖 Lösungsweg: "+t.solution;
+  $("answerInput").disabled=true;$("submitButton").disabled=true;$("hintButton").disabled=true;
+  $("nextButton").classList.remove("hidden");$("nextButton").textContent=game.index===TASKS.length-1?"ABSCHLUSS ANSEHEN 🏆":"NÄCHSTE RUNE →";
+  $("enemyAvatar").classList.remove("hit");void $("enemyAvatar").offsetWidth;$("enemyAvatar").classList.add("hit");
+  $("enemyHealth").style.width="0%";$("enemyHealthText").textContent="Besiegt";
+  renderStats();renderRegions();saveGame();
+ }else{
+  game.hp=Math.max(0,game.hp-1);
+  $("feedback").className="feedback show bad";
+  $("feedback").textContent=game.hp>0?"Noch nicht ganz. Prüfe deinen Rechenweg und versuche es erneut. Du verlierst 1 Herz.":"Deine Herzen sind aufgebraucht. Kehre ins Lager zurück und starte diese Aufgabe mit 3 Herzen neu.";
+  $("enemyAvatar").classList.remove("hit");void $("enemyAvatar").offsetWidth;$("enemyAvatar").classList.add("hit");
+  if(game.hp===0){
+   $("answerInput").disabled=true;$("submitButton").disabled=true;
+   $("nextButton").classList.remove("hidden");$("nextButton").textContent="IM LAGER ERHOLEN";
+  }
+  renderStats();saveGame();
+ }
+}
+function nextTask(){
+ if(game.hp===0){game.hp=Math.min(3,game.maxHp);$("feedback").className="feedback";$("solution").className="solution";$("nextButton").classList.add("hidden");renderBattle();toast("Du bist zurück im Lager. Weiter geht's!");return;}
+ if(!game.answerLocked)return;
+ game.index++;game.answerLocked=false;
+ if(game.index>=TASKS.length){completeGame();return;}
+ renderBattle();window.scrollTo({top:0,behavior:"smooth"});
+}
+function revealHint(){
+ var t=currentTask();
+ if(game.answerLocked)return;
+ if(game.hints<=0){toast("Keine Hinweisfedern mehr übrig.");return;}
+ if($("hintText").classList.contains("show"))return;
+ game.hints--;game.usedHints++;
+ $("hintText").textContent="🪶 Hinweis: "+t.hint;$("hintText").classList.add("show");
+ $("hintButton").disabled=true;$("hintButton").textContent="Hinweis verwendet";
+ renderStats();saveGame();
+}
+function completeGame(){
+ saveGame();showScreen("endScreen");
+ $("endText").textContent="Großartig, "+game.name+"! Du hast alle 17 Teilaufgaben der offiziellen Pflichtaufgaben P1 bis P8 (Aufgabengruppe A) gemeistert.";
+ $("endStats").innerHTML='<span class="end-stat">⭐ Level '+game.level+'</span><span class="end-stat">✨ '+game.totalXp+' XP</span><span class="end-stat">💎 '+game.gems+' Splitter</span><span class="end-stat">🪶 '+game.usedHints+' Hinweise</span>';
+}
+function runTutorial(){
+ if(!game)return;
+ tutorialIndex=0;$("tutorial").classList.remove("hidden");
+ tutorialStep();
+}
+var TUTORIAL_STEPS=[
+ {target:"#hud",title:"Dein Heldenstatus",text:"Hier siehst du deinen Level, deine Herzen und deine gesamte Erfahrung. Eine richtige Antwort bringt XP. Bei jedem Levelaufstieg bekommst du ein zusätzliches Herz."},
+ {target:"#progressTrack",title:"Dein Fortschritt",text:"Der Balken zeigt, wie viele der 17 Teilaufgaben du schon gelöst hast. Die vier Regionen rechts sortieren die Aufgaben nach Thema."},
+ {target:"#questCard",title:"Die aktuelle Runenprüfung",text:"Jede Prüfung gehört zu einer echten Pflichtaufgabe P1 bis P8 aus dem hessischen Mathematik-Wettbewerb. Die Texte sind neu formuliert, die Mathematik und Ergebnisse wurden mit den offiziellen Lösungen geprüft."},
+ {target:"#answerInput",title:"Hier gibst du deine Antwort ein",text:"Du kannst Zahlen, Brüche wie 1/2, Verhältnisse wie 16:9 oder mehrere Namen eingeben. Probiere eine Mini-Aufgabe im Tutorial: Was ist 8 + 7?",practice:true},
+ {target:"#hintButton",title:"Nutze deine Eulenfeder",text:"Klicke auf „Hinweis zeigen“, wenn du feststeckst. Ein Hinweis kostet eine Feder und gibt dir einen Denkanstoß – die Lösung musst du selbst finden."},
+ {target:"#sourceCard",title:"Die Aufgabenquelle",text:"Hier findest du das offizielle Aufgabenblatt, die offiziellen Lösungshinweise und das Archiv. So kannst du jede Aufgabe nachprüfen."}
+];
+function tutorialStep(){
+ var step=TUTORIAL_STEPS[tutorialIndex],target=document.querySelector(step.target);
+ $("tutorialStep").textContent="TUTORIAL "+(tutorialIndex+1)+" / "+TUTORIAL_STEPS.length;
+ $("tutorialTitle").textContent=step.title;$("tutorialText").textContent=step.text;
+ $("tutorialPractice").classList.toggle("show",!!step.practice);
+ $("tutorialResult").textContent="";$("tutorialPracticeInput").value="";
+ $("tutorialNext").disabled=!!step.practice;
+ $("tutorialNext").textContent=tutorialIndex===TUTORIAL_STEPS.length-1?"Abenteuer starten!":"Weiter →";
+ if(target){
+  target.scrollIntoView({block:"center",behavior:"smooth"});
+  setTimeout(function(){
+   var r=target.getBoundingClientRect();
+   $("tutorialSpot").style.display="block";$("tutorialSpot").style.top=(r.top-5)+"px";$("tutorialSpot").style.left=(r.left-5)+"px";$("tutorialSpot").style.width=(r.width+10)+"px";$("tutorialSpot").style.height=(r.height+10)+"px";
+   $("tutorialArrow").style.display="block";$("tutorialArrow").style.top=Math.max(8,r.top-43)+"px";$("tutorialArrow").style.left=Math.min(window.innerWidth-45,Math.max(8,r.left+r.width/2-14))+"px";
+  },90);
+ }else{$("tutorialSpot").style.display="none";$("tutorialArrow").style.display="none";}
+}
+function closeTutorial(){
+ $("tutorial").classList.add("hidden");$("tutorialSpot").style.display="none";$("tutorialArrow").style.display="none";
+ game.tutorialSeen=true;saveGame();
+}
+$("tutorialNext").addEventListener("click",function(){
+ tutorialIndex++;
+ if(tutorialIndex>=TUTORIAL_STEPS.length)closeTutorial();else tutorialStep();
+});
+$("tutorialSkip").addEventListener("click",closeTutorial);
+$("tutorialPracticeCheck").addEventListener("click",function(){
+ if(Number($("tutorialPracticeInput").value)===15){
+  $("tutorialResult").textContent="Richtig! 8 + 7 = 15. Du hast den Eingabe-Zauber gemeistert.";
+  $("tutorialNext").disabled=false;
+ }else{$("tutorialResult").textContent="Noch nicht – rechne 8 + 7 und probiere es erneut.";}
+});
+$("startButton").addEventListener("click",newGame);
+$("continueButton").addEventListener("click",function(){if(loadGame())toast("Dein Abenteuer geht weiter.");});
+$("tutorialButton").addEventListener("click",runTutorial);
+$("answerForm").addEventListener("submit",submitAnswer);
+$("nextButton").addEventListener("click",nextTask);
+$("hintButton").addEventListener("click",revealHint);
+$("resetButton").addEventListener("click",function(){$("answerInput").value="";$("answerInput").focus();});
+document.querySelectorAll(".class-choice").forEach(function(button){
+ button.addEventListener("click",function(){
+  chosenClass=button.dataset.class;
+  document.querySelectorAll(".class-choice").forEach(function(b){b.classList.toggle("selected",b===button);});
+ });
+});
+$("restartButton").addEventListener("click",function(){
+ if(!game)return;
+ chosenClass=game.klass;$("heroName").value=game.name;
+ newGame();
+});
+$("homeButton").addEventListener("click",function(){showScreen("createScreen");$("tutorialButton").classList.add("hidden");});
+window.addEventListener("resize",function(){if(!$("tutorial").classList.contains("hidden"))tutorialStep();});
+try{
+ var previous=JSON.parse(localStorage.getItem(SAVE_KEY));
+ if(previous&&previous.klass&&CLASSES[previous.klass]){
+  $("continueButton").classList.remove("hidden");
+  $("startButton").textContent="NEUES ABENTEUER STARTEN";
+ }
+}catch(e){}
+})();
 </script>
-</body></html>
+</body>
+</html>
