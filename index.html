@@ -382,8 +382,9 @@ function loadGame(){
   var saved=JSON.parse(localStorage.getItem(SAVE_KEY));
   if(!saved||!CLASSES[saved.klass])return false;
   game=saved;game.solved=game.solved||[];game.hints=Number.isFinite(game.hints)?game.hints:3;game.usedHints=game.usedHints||0;game.maxHp=game.maxHp||CLASSES[game.klass].hp;game.hp=Number.isFinite(game.hp)?game.hp:game.maxHp;game.gems=game.gems||0;game.xp=game.xp||0;game.totalXp=game.totalXp||0;game.level=game.level||1;
+  if(game.answerLocked&&game.index<TASKS.length&&game.solved.indexOf(TASKS[game.index].id)>=0){game.index++;game.answerLocked=false;}
   if(game.index>=TASKS.length){completeGame();return true;}
-  showScreen("gameScreen");$("tutorialButton").classList.remove("hidden");renderAll();toast("Spielstand geladen!");return true;
+  showScreen("gameScreen");$("tutorialButton").classList.remove("hidden");renderAll();toast("Spielstand geladen!");if(!game.tutorialSeen)runTutorial();return true;
  }catch(e){return false;}
 }
 function currentTask(){return TASKS[game.index];}
